@@ -1,0 +1,195 @@
+/* =============================================
+   Editor Component Styles
+   ============================================= */
+
+.editor__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.editor__subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.8rem;
+}
+
+/* ---------- Section ---------- */
+.editor__section {
+  margin-bottom: 1.4rem;
+}
+
+.editor__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+}
+
+.editor__section-icon {
+  font-size: 0.95rem;
+}
+
+/* ---------- Section card ---------- */
+.editor__section-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.2s ease;
+}
+
+.editor__section-card:hover {
+  border-color: var(--border-hover);
+}
+
+.editor__placeholder-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Form fields ---------- */
+.editor__field {
+  margin-bottom: 0.9rem;
+}
+
+/* Remove bottom margin from the last field */
+.editor__field:last-child {
+  margin-bottom: 0;
+}
+
+.editor__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Text input ---------- */
+.editor__input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editor__input:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
+}
+
+/* Small variant for short inputs like initials */
+.editor__input--small {
+  max-width: 80px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Textarea ---------- */
+.editor__textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editor__textarea:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
+}
+
+/* ---------- Add Widget section ---------- */
+.editor__widget-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.7rem;
+}
+
+.editor__widget-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.editor__widget-btn {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.editor__widget-btn:hover {
+  border-color: var(--accent-1);
+  color: var(--text-primary);
+  background-color: var(--bg-card-hover);
+}
+
+.editor__widget-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Edit Widget section ---------- */
+.editor__edit-type {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.editor__stop-editing-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editor__stop-editing-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(124, 92, 252, 0.3);
+}
+
+.editor__stop-editing-btn:active {
+  transform: translateY(0) scale(0.98);
+}

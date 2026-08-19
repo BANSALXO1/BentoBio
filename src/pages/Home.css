@@ -1,0 +1,354 @@
+/* =============================================
+   Home Page Styles
+   ============================================= */
+
+/* ---------- Page wrapper ---------- */
+.home {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Background orbs ---------- */
+.home__bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+}
+
+.home__orb--purple {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-1);
+  top: -10%;
+  right: -5%;
+  animation: float-slow 18s ease-in-out infinite alternate;
+}
+
+.home__orb--teal {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-2);
+  bottom: -8%;
+  left: -6%;
+  animation: float-slow 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+}
+
+/* ---------- Navigation ---------- */
+.home__nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+}
+
+.home__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.home__logo-icon {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home__logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* ---------- Hero section ---------- */
+.home__hero {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 2rem 4rem;
+  max-width: 760px;
+  margin: 0 auto;
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Badge ---------- */
+.home__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 100px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.home__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+/* ---------- Title ---------- */
+.home__title {
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+  color: var(--text-primary);
+}
+
+.home__title-accent {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Description ---------- */
+.home__description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- CTA Button ---------- */
+.home__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 24px rgba(124, 92, 252, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine sweep on hover */
+.home__cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.home__cta:hover::before {
+  left: 100%;
+}
+
+.home__cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(124, 92, 252, 0.4);
+}
+
+.home__cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.home__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+.home__cta-arrow {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.25s ease;
+  font-size: 1.15rem;
+}
+
+.home__cta:hover .home__cta-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Bento grid preview ---------- */
+.home__preview {
+  margin-top: 4.5rem;
+  width: 100%;
+  max-width: 600px;
+  animation: fade-in-up 0.8s ease-out 0.3s both;
+}
+
+.home__bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.home__bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  min-height: 80px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Shimmer effect inside each card */
+.home__bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.02) 50%,
+    transparent 70%
+  );
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.home__bento-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Wide card spans 2 columns */
+.home__bento-card--wide {
+  grid-column: span 2;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .home__nav {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .home__hero {
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .home__description {
+    font-size: 1rem;
+  }
+
+  .home__preview {
+    margin-top: 3rem;
+  }
+
+  .home__bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home__bento-card--wide {
+    grid-column: span 2;
+  }
+
+  .home__bento-card {
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home__title {
+    font-size: 2rem;
+  }
+
+  .home__badge {
+    font-size: 0.75rem;
+  }
+
+  .home__cta {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.95rem;
+  }
+
+  .home__orb--purple {
+    width: 300px;
+    height: 300px;
+  }
+
+  .home__orb--teal {
+    width: 250px;
+    height: 250px;
+  }
+}

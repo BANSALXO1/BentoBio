@@ -1,0 +1,104 @@
+/* =============================================
+   Builder Page Styles
+   ============================================= */
+
+/* ---------- Page layout ---------- */
+.builder {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+/* ---------- Top bar ---------- */
+.builder__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+}
+
+.builder__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+}
+
+.builder__logo:hover {
+  background-color: var(--bg-card);
+}
+
+.builder__logo-icon {
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.builder__logo-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.builder__preview-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+}
+
+/* ---------- Workspace (Editor + Preview) ---------- */
+.builder__workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.builder__editor-panel {
+  width: 340px;
+  min-width: 280px;
+  border-right: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.builder__preview-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ---------- Responsive: stack on smaller screens ---------- */
+@media (max-width: 768px) {
+  .builder__workspace {
+    flex-direction: column;
+  }
+
+  .builder__editor-panel {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    max-height: 40vh;
+  }
+
+  .builder__preview-panel {
+    padding: 1.5rem;
+  }
+}

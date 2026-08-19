@@ -1,0 +1,177 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import Editor from '../components/Editor/Editor';
+import Preview from '../components/Preview/Preview';
+import initialWidgets from '../data/widgets';
+import './Builder.css';
+
+// Builder is the main workspace page.
+// It OWNS three pieces of state:
+//   1. profile         — the user's name, role, bio, initials
+//   2. widgets         — the array of widget cards in the Bento grid
+//   3. editingWidgetId — which widget is currently being edited (null = none)
+//
+// Builder passes data and functions DOWN to Editor and Preview through props.
+function Builder() {
+  // ----- Profile state -----
+  const [profile, setProfile] = useState({
+    name: 'Your Name',
+    role: 'Creative Developer',
+    bio: 'Building things for the web.',
+    initials: 'JD',
+  });
+
+  // ----- Widgets state -----
+  const [widgets, setWidgets] = useState(initialWidgets);
+
+  // ----- Editing state -----
+  // null means no widget is being edited.
+  // A number means that widget's id is currently selected for editing.
+  const [editingWidgetId, setEditingWidgetId] = useState(null);
+
+  // ----- Find the widget being edited -----
+  // .find() looks through the array and returns the FIRST object
+  // where widget.id matches editingWidgetId.
+  // If nothing matches (or editingWidgetId is null), it returns undefined.
+  const editingWidget = widgets.find(
+    (widget) => widget.id === editingWidgetId
+  );
+
+  // ----- Add widget -----
+  function addWidget(type) {
+    let newWidget;
+
+    if (type === 'about') {
+      newWidget = {
+        id: Date.now(),
+        type: 'about',
+        title: 'About',
+        text: 'Tell people about yourself.',
+      };
+    } else if (type === 'social') {
+      newWidget = {
+        id: Date.now(),
+        type: 'social',
+        title: 'Connect',
+        links: ['GitHub'],
+      };
+    } else if (type === 'project') {
+      newWidget = {
+        id: Date.now(),
+        type: 'project',
+        tag: 'Project',
+        title: 'New Project',
+        description: 'Add your project description.',
+        linkText: 'View project →',
+      };
+    } else if (type === 'music') {
+      newWidget = {
+        id: Date.now(),
+        type: 'music',
+        title: 'Now Playing',
+        song: 'Song Name',
+        artist: 'Artist Name',
+      };
+    } else if (type === 'image') {
+      newWidget = {
+        id: Date.now(),
+        type: 'image',
+        title: 'Photo',
+      };
+    }
+
+    setWidgets([...widgets, newWidget]);
+  }
+
+  // ----- Start editing a widget -----
+  // Sets which widget is being edited by storing its id.
+  function startEditingWidget(id) {
+    setEditingWidgetId(id);
+  }
+
+  // ----- Stop editing -----
+  function stopEditingWidget() {
+    setEditingWidgetId(null);
+  }
+
+  // ----- Update one field of one widget -----
+  // .map() loops through EVERY widget in the array.
+  // When we find the one with the matching id, we create a NEW object
+  // with the updated field. All other widgets stay the same.
+  //
+  // [field] is a computed property name — it lets us use a variable
+  // as the property name. For example:
+  //   field = 'title'  →  { ...widget, title: value }
+  //   field = 'song'   →  { ...widget, song: value }
+  function updateWidget(id, field, value) {
+    const updatedWidgets = widgets.map((widget) => {
+      if (widget.id === id) {
+        return {
+          ...widget,
+          [field]: value,
+        };
+      }
+      return widget;
+    });
+
+    setWidgets(updatedWidgets);
+  }
+
+  // ----- Delete a widget -----
+  // .filter() creates a NEW array that includes every widget
+  // EXCEPT the one with the matching id.
+  //
+  // If we're currently editing the deleted widget, stop editing.
+  function deleteWidget(id) {
+    const remainingWidgets = widgets.filter(
+      (widget) => widget.id !== id
+    );
+
+    setWidgets(remainingWidgets);
+
+    if (editingWidgetId === id) {
+      setEditingWidgetId(null);
+    }
+  }
+
+  return (
+    <div className="builder">
+      {/* ===== Top bar ===== */}
+      <header className="builder__topbar">
+        <Link to="/" className="builder__logo">
+          <span className="builder__logo-icon">⬡</span>
+          <span className="builder__logo-text">BentoBio</span>
+        </Link>
+
+        <div className="builder__topbar-actions">
+          <span className="builder__preview-label">Preview</span>
+        </div>
+      </header>
+
+      {/* ===== Main workspace: Editor + Preview ===== */}
+      <div className="builder__workspace">
+        <aside className="builder__editor-panel">
+          <Editor
+            profile={profile}
+            onProfileChange={setProfile}
+            onAddWidget={addWidget}
+            editingWidget={editingWidget}
+            onUpdateWidget={updateWidget}
+            onStopEditing={stopEditingWidget}
+          />
+        </aside>
+
+        <main className="builder__preview-panel">
+          <Preview
+            profile={profile}
+            widgets={widgets}
+            onEditWidget={startEditingWidget}
+            onDeleteWidget={deleteWidget}
+          />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default Builder;

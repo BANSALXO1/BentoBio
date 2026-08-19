@@ -1,0 +1,313 @@
+/* =============================================
+   Preview Component Styles — Bento Grid
+   ============================================= */
+
+.preview {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ---------- CSS Grid layout ----------
+   The grid has 3 columns.
+   Some cards span 2 columns or 2 rows to create
+   the Bento-style layout with different card sizes.
+   ------------------------------------ */
+.preview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  gap: 12px;
+}
+
+/* ---------- Base card style ---------- */
+.preview__card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview__card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- Card sizes ---------- */
+
+/* Profile: first column, spans 2 rows (tall) */
+.preview__card--profile {
+  grid-column: 1;
+  grid-row: span 2;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(160deg, #1a1530 0%, var(--bg-card) 100%);
+}
+
+/* About: top-right area */
+.preview__card--about {
+  grid-column: 2 / 4;
+}
+
+/* Social: below about, one column */
+.preview__card--social {
+  grid-column: 2;
+}
+
+/* Image: small square */
+.preview__card--image {
+  grid-column: 3;
+}
+
+/* Project: wide, spans 2 columns */
+.preview__card--project {
+  grid-column: 1 / 3;
+  background: linear-gradient(160deg, #151228 0%, var(--bg-card) 100%);
+}
+
+/* Music: fits remaining space */
+.preview__card--music {
+  grid-column: 3;
+}
+
+/* ---------- Avatar ---------- */
+.preview__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.8rem;
+}
+
+.preview__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+
+.preview__role {
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.preview__bio {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Card text ---------- */
+.preview__card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.preview__card-text {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.preview__card-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-1);
+  margin-bottom: 0.4rem;
+}
+
+.preview__card-link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-2);
+  margin-top: auto;
+  padding-top: 0.6rem;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.preview__card-link:hover {
+  color: #fff;
+}
+
+/* ---------- Social links ---------- */
+.preview__social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.preview__social-item {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.preview__social-item:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ---------- Music card ---------- */
+.preview__music-song {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.preview__music-artist {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Animated equalizer bars */
+.preview__music-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-bottom: 0.6rem;
+}
+
+.preview__eq-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  animation: eq-bounce 1.2s ease-in-out infinite;
+}
+
+.preview__eq-bar:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+
+.preview__eq-bar:nth-child(2) {
+  height: 14px;
+  animation-delay: 0.15s;
+}
+
+.preview__eq-bar:nth-child(3) {
+  height: 6px;
+  animation-delay: 0.3s;
+}
+
+.preview__eq-bar:nth-child(4) {
+  height: 11px;
+  animation-delay: 0.45s;
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Image placeholder ---------- */
+.preview__card--image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview__image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.preview__image-icon {
+  font-size: 1.8rem;
+  opacity: 0.6;
+}
+
+.preview__image-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Widget controls (Edit / Delete) ---------- */
+.widget__controls {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.widget__control-btn {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.widget__control-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-1);
+}
+
+.widget__control-btn--delete:hover {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .preview__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset all spans so cards just flow naturally on small screens */
+  .preview__card--profile {
+    grid-column: 1 / 3;
+    grid-row: span 1;
+  }
+
+  .preview__card--about {
+    grid-column: 1 / 3;
+  }
+
+  .preview__card--project {
+    grid-column: 1 / 3;
+  }
+
+  .preview__card--social {
+    grid-column: 1;
+  }
+
+  .preview__card--image {
+    grid-column: 2;
+  }
+
+  .preview__card--music {
+    grid-column: 1 / 3;
+  }
+}
