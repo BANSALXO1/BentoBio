@@ -53,6 +53,25 @@
   border-color: var(--border-hover);
 }
 
+/* Highlight used when the Profile section is active
+   (after clicking "Edit Profile" on the Profile card) */
+.editor__section-card--active {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
+}
+
+/* Small "Editing Profile" badge inside the section heading */
+.editor__editing-badge {
+  margin-left: auto;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+  border: 1px solid var(--accent-2);
+  border-radius: var(--radius-sm);
+}
+
 .editor__placeholder-text {
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -128,6 +147,26 @@
   box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
 }
 
+/* ---------- Select (widget size) ---------- */
+.editor__select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editor__select:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
+}
+
 /* ---------- Add Widget section ---------- */
 .editor__widget-hint {
   font-size: 0.78rem;
@@ -168,6 +207,72 @@
   font-size: 0.78rem;
   color: var(--text-secondary);
   margin-bottom: 0.8rem;
+}
+
+/* ---------- Social link rows ----------
+   One small block per link: name + Remove on top,
+   then the name input and the URL input. */
+.editor__link-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.editor__link-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.editor__link-row-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editor__link-remove-btn {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.editor__link-remove-btn:hover {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.editor__add-link-btn {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.editor__add-link-btn:hover {
+  border-color: var(--accent-1);
+  color: var(--text-primary);
 }
 
 .editor__stop-editing-btn {

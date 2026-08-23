@@ -4,6 +4,8 @@ import './Editor.css';
 // It receives these props from Builder:
 //   - profile: current profile data
 //   - onProfileChange: function to update profile
+//   - isEditingProfile: true when the Profile section is active
+//   - onStopEditingProfile: function to turn that flag back off
 //   - onAddWidget: function to add a new widget
 //   - editingWidget: the widget currently being edited (undefined = none)
 //   - onUpdateWidget: function to update one field of one widget
@@ -11,24 +13,76 @@ import './Editor.css';
 function Editor({
   profile,
   onProfileChange,
+  isEditingProfile,
+  onStopEditingProfile,
   onAddWidget,
   editingWidget,
   onUpdateWidget,
   onStopEditing,
 }) {
+  // ----- Social link helpers -----
+  // Social links live INSIDE the widget object, as widget.links.
+  // Each helper builds a NEW links array and hands it to Builder
+  // through the same onUpdateWidget() function the other fields use.
+  // This is the same idea as the profile inputs below, which build a
+  // new profile object and pass it to onProfileChange().
+  function updateSocialLink(index, field, value) {
+    const newLinks = editingWidget.links.map((link, i) => {
+      if (i === index) {
+        return {
+          ...link,
+          [field]: value,
+        };
+      }
+      return link;
+    });
+
+    onUpdateWidget(editingWidget.id, 'links', newLinks);
+  }
+
+  function addSocialLink() {
+    const newLinks = [
+      ...editingWidget.links,
+      {
+        name: 'New Link',
+        url: 'https://',
+      },
+    ];
+
+    onUpdateWidget(editingWidget.id, 'links', newLinks);
+  }
+
+  function removeSocialLink(index) {
+    const newLinks = editingWidget.links.filter((link, i) => i !== index);
+
+    onUpdateWidget(editingWidget.id, 'links', newLinks);
+  }
+
   return (
     <div className="editor">
       <h2 className="editor__title">BentoBio Editor</h2>
       <p className="editor__subtitle">Customize your profile and widgets.</p>
 
-      {/* ===== Profile section ===== */}
+      {/* ===== Profile section =====
+          The inputs never move. When isEditingProfile is true we only
+          add a badge and highlight the card, so the user can see that
+          the "Edit Profile" button on the Profile card did something. */}
       <div className="editor__section">
         <h3 className="editor__section-heading">
           <span className="editor__section-icon">👤</span>
           Profile
+          {isEditingProfile && (
+            <span className="editor__editing-badge">Editing Profile</span>
+          )}
         </h3>
 
-        <div className="editor__section-card">
+        <div
+          className={
+            isEditingProfile
+              ? 'editor__section-card editor__section-card--active'
+              : 'editor__section-card'
+          }
+        >
           <div className="editor__field">
             <label className="editor__label" htmlFor="profile-name">
               Name
@@ -101,6 +155,17 @@ function Editor({
               }
             />
           </div>
+
+          {/* Turns the highlight back off. The inputs above keep working
+              whether the Profile section is highlighted or not. */}
+          {isEditingProfile && (
+            <button
+              className="editor__stop-editing-btn"
+              onClick={onStopEditingProfile}
+            >
+              Done Editing Profile
+            </button>
+          )}
         </div>
       </div>
 
@@ -166,6 +231,30 @@ function Editor({
               Type: <strong>{editingWidget.type}</strong>
             </p>
 
+            {/* ----- Size (every widget type has a size) -----
+                Changing the size calls the SAME onUpdateWidget function
+                the other fields use, with the field name 'size'.
+                Builder updates the widgets state, Preview re-renders,
+                and Widget gets a new size CSS class. */}
+            <div className="editor__field">
+              <label className="editor__label" htmlFor="widget-size">
+                Size
+              </label>
+              <select
+                id="widget-size"
+                className="editor__select"
+                value={editingWidget.size}
+                onChange={(event) =>
+                  onUpdateWidget(editingWidget.id, 'size', event.target.value)
+                }
+              >
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="wide">Wide</option>
+                <option value="tall">Tall</option>
+              </select>
+            </div>
+
             {/* ----- About fields ----- */}
             {editingWidget.type === 'about' && (
               <>
@@ -196,17 +285,65 @@ function Editor({
 
             {/* ----- Social fields ----- */}
             {editingWidget.type === 'social' && (
-              <div className="editor__field">
-                <label className="editor__label">Title</label>
-                <input
-                  className="editor__input"
-                  type="text"
-                  value={editingWidget.title}
-                  onChange={(event) =>
-                    onUpdateWidget(editingWidget.id, 'title', event.target.value)
-                  }
-                />
-              </div>
+              <>
+                <div className="editor__field">
+                  <label className="editor__label">Title</label>
+                  <input
+                    className="editor__input"
+                    type="text"
+                    value={editingWidget.title}
+                    onChange={(event) =>
+                      onUpdateWidget(editingWidget.id, 'title', event.target.value)
+                    }
+                  />
+                </div>
+
+                {/* Each link in editingWidget.links gets its own small
+                    block with a name input, a URL input and a Remove button. */}
+                <div className="editor__field">
+                  <label className="editor__label">Social Links</label>
+
+                  {editingWidget.links.map((link, index) => (
+                    <div className="editor__link-row" key={index}>
+                      <div className="editor__link-row-head">
+                        <span className="editor__link-row-name">
+                          {link.name}
+                        </span>
+                        <button
+                          className="editor__link-remove-btn"
+                          onClick={() => removeSocialLink(index)}
+                        >
+                          Remove
+                        </button>
+                      </div>
+
+                      <input
+                        className="editor__input"
+                        type="text"
+                        value={link.name}
+                        onChange={(event) =>
+                          updateSocialLink(index, 'name', event.target.value)
+                        }
+                      />
+                      <input
+                        className="editor__input"
+                        type="text"
+                        value={link.url}
+                        onChange={(event) =>
+                          updateSocialLink(index, 'url', event.target.value)
+                        }
+                      />
+                    </div>
+                  ))}
+
+                  <button
+                    className="editor__add-link-btn"
+                    onClick={addSocialLink}
+                  >
+                    + Add Social Link
+                  </button>
+                </div>
+              </>
             )}
 
             {/* ----- Project fields ----- */}
@@ -300,17 +437,37 @@ function Editor({
 
             {/* ----- Image fields ----- */}
             {editingWidget.type === 'image' && (
-              <div className="editor__field">
-                <label className="editor__label">Title</label>
-                <input
-                  className="editor__input"
-                  type="text"
-                  value={editingWidget.title}
-                  onChange={(event) =>
-                    onUpdateWidget(editingWidget.id, 'title', event.target.value)
-                  }
-                />
-              </div>
+              <>
+                <div className="editor__field">
+                  <label className="editor__label">Title</label>
+                  <input
+                    className="editor__input"
+                    type="text"
+                    value={editingWidget.title}
+                    onChange={(event) =>
+                      onUpdateWidget(editingWidget.id, 'title', event.target.value)
+                    }
+                  />
+                </div>
+                {/* Paste a picture address here. Leave it empty
+                    to go back to the placeholder card. */}
+                <div className="editor__field">
+                  <label className="editor__label">Image URL</label>
+                  <input
+                    className="editor__input"
+                    type="text"
+                    placeholder="https://..."
+                    value={editingWidget.imageUrl}
+                    onChange={(event) =>
+                      onUpdateWidget(
+                        editingWidget.id,
+                        'imageUrl',
+                        event.target.value
+                      )
+                    }
+                  />
+                </div>
+              </>
             )}
 
             {/* Stop Editing button */}

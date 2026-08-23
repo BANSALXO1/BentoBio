@@ -10,6 +10,16 @@
 
 function Widget({ widget, onEdit, onDelete }) {
 
+  // ----- Card CSS classes -----
+  // Every card gets three classes, built with a template literal:
+  //   preview__card            → the base card style (background, border, padding)
+  //   preview__card--{type}    → the look of this widget type
+  //   preview__card--{size}    → how much grid space it takes
+  //
+  // Example for a wide project card:
+  //   "preview__card preview__card--project preview__card--wide"
+  const cardClass = `preview__card preview__card--${widget.type} preview__card--${widget.size}`;
+
   // ----- Widget controls (Edit + Delete buttons) -----
   // This JSX is reused inside every card type below.
   const controls = (
@@ -32,7 +42,7 @@ function Widget({ widget, onEdit, onDelete }) {
   // ----- About card -----
   if (widget.type === 'about') {
     return (
-      <div className="preview__card preview__card--about">
+      <div className={cardClass}>
         {controls}
         <h3 className="preview__card-title">{widget.title}</h3>
         <p className="preview__card-text">{widget.text}</p>
@@ -41,16 +51,24 @@ function Widget({ widget, onEdit, onDelete }) {
   }
 
   // ----- Social card -----
+  // widget.links is an array of small objects: { name, url }
+  // Each one becomes a real link that opens in a new tab.
   if (widget.type === 'social') {
     return (
-      <div className="preview__card preview__card--social">
+      <div className={cardClass}>
         {controls}
         <h3 className="preview__card-title">{widget.title}</h3>
         <div className="preview__social-links">
-          {widget.links.map((linkName) => (
-            <span className="preview__social-item" key={linkName}>
-              {linkName} ↗
-            </span>
+          {widget.links.map((link, index) => (
+            <a
+              className="preview__social-item"
+              key={index}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {link.name} ↗
+            </a>
           ))}
         </div>
       </div>
@@ -60,7 +78,7 @@ function Widget({ widget, onEdit, onDelete }) {
   // ----- Project card -----
   if (widget.type === 'project') {
     return (
-      <div className="preview__card preview__card--project">
+      <div className={cardClass}>
         {controls}
         <span className="preview__card-tag">{widget.tag}</span>
         <h3 className="preview__card-title">{widget.title}</h3>
@@ -73,7 +91,7 @@ function Widget({ widget, onEdit, onDelete }) {
   // ----- Music card -----
   if (widget.type === 'music') {
     return (
-      <div className="preview__card preview__card--music">
+      <div className={cardClass}>
         {controls}
         <span className="preview__music-eq" aria-hidden="true">
           <span className="preview__eq-bar" />
@@ -89,14 +107,24 @@ function Widget({ widget, onEdit, onDelete }) {
   }
 
   // ----- Image card -----
+  // If widget.imageUrl has something in it, show the real picture.
+  // If it is an empty string, show the placeholder instead.
   if (widget.type === 'image') {
     return (
-      <div className="preview__card preview__card--image">
+      <div className={cardClass}>
         {controls}
-        <div className="preview__image-placeholder">
-          <span className="preview__image-icon">🖼️</span>
-          <span className="preview__image-label">{widget.title}</span>
-        </div>
+        {widget.imageUrl ? (
+          <img
+            className="preview__image"
+            src={widget.imageUrl}
+            alt={widget.title}
+          />
+        ) : (
+          <div className="preview__image-placeholder">
+            <span className="preview__image-icon">🖼️</span>
+            <span className="preview__image-label">{widget.title}</span>
+          </div>
+        )}
       </div>
     );
   }

@@ -9,13 +9,19 @@
 
 /* ---------- CSS Grid layout ----------
    The grid has 3 columns.
-   Some cards span 2 columns or 2 rows to create
-   the Bento-style layout with different card sizes.
+   Each widget spans a number of columns/rows based on its
+   size ("small", "medium", "wide" or "tall"), and that is
+   what creates the Bento-style layout with different card sizes.
+
+   grid-auto-flow: dense lets smaller cards fill the gaps that
+   wider/taller cards leave behind, so the grid stays compact
+   no matter which sizes the user picks.
    ------------------------------------ */
 .preview__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: minmax(100px, auto);
+  grid-auto-flow: dense;
   gap: 12px;
 }
 
@@ -35,9 +41,9 @@
   transform: translateY(-2px);
 }
 
-/* ---------- Card sizes ---------- */
-
-/* Profile: first column, spans 2 rows (tall) */
+/* ---------- Profile card ----------
+   The profile is NOT a widget, so it has no size property.
+   It keeps its own fixed spot: first column, spanning 2 rows. */
 .preview__card--profile {
   grid-column: 1;
   grid-row: span 2;
@@ -47,30 +53,49 @@
   background: linear-gradient(160deg, #1a1530 0%, var(--bg-card) 100%);
 }
 
-/* About: top-right area */
-.preview__card--about {
-  grid-column: 2 / 4;
+/* ---------- Widget sizes ----------
+   widget.type → controls the content and look of a card
+   widget.size → controls how much grid space the card takes
+   That is why only these size classes touch the grid.
+
+   Each size takes a different amount of the 3-column grid,
+   so all four are easy to tell apart:
+
+     small   1 column  x 1 row
+     medium  2 columns x 1 row
+     wide    2 columns x 2 rows
+     tall    1 column  x 2 rows
+   ------------------------------------ */
+
+/* Small: 1 column x 1 row */
+.preview__card--small {
+  grid-column: span 1;
+  grid-row: span 1;
 }
 
-/* Social: below about, one column */
-.preview__card--social {
-  grid-column: 2;
+/* Medium: 2 columns x 1 row — twice as wide as small */
+.preview__card--medium {
+  grid-column: span 2;
+  grid-row: span 1;
 }
 
-/* Image: small square */
-.preview__card--image {
-  grid-column: 3;
+/* Wide: 2 columns x 2 rows — the biggest card */
+.preview__card--wide {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
-/* Project: wide, spans 2 columns */
+/* Tall: 1 column x 2 rows */
+.preview__card--tall {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+/* ---------- Widget type looks (no grid rules here) ---------- */
+
+/* Project cards get a subtle gradient */
 .preview__card--project {
-  grid-column: 1 / 3;
   background: linear-gradient(160deg, #151228 0%, var(--bg-card) 100%);
-}
-
-/* Music: fits remaining space */
-.preview__card--music {
-  grid-column: 3;
 }
 
 /* ---------- Avatar ---------- */
@@ -151,6 +176,8 @@
   gap: 0.4rem;
 }
 
+/* Each social item is a real <a> link, so text-decoration is removed
+   to keep the same pill look it had before. */
 .preview__social-item {
   font-size: 0.78rem;
   color: var(--text-secondary);
@@ -160,6 +187,7 @@
   border: 1px solid var(--border-subtle);
   transition: border-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .preview__social-item:hover {
@@ -249,6 +277,17 @@
   color: var(--text-muted);
 }
 
+/* The real picture, shown when the widget has an imageUrl.
+   object-fit: cover keeps it from stretching out of shape. */
+.preview__image {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
 /* ---------- Widget controls (Edit / Delete) ---------- */
 .widget__controls {
   display: flex;
@@ -285,29 +324,13 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Reset all spans so cards just flow naturally on small screens */
+  /* Profile takes the full width */
   .preview__card--profile {
     grid-column: 1 / 3;
     grid-row: span 1;
   }
 
-  .preview__card--about {
-    grid-column: 1 / 3;
-  }
-
-  .preview__card--project {
-    grid-column: 1 / 3;
-  }
-
-  .preview__card--social {
-    grid-column: 1;
-  }
-
-  .preview__card--image {
-    grid-column: 2;
-  }
-
-  .preview__card--music {
-    grid-column: 1 / 3;
-  }
+  /* The size classes above still work on a 2-column grid:
+     small and tall take one column, medium and wide take
+     the full width. So no extra size rules are needed here. */
 }

@@ -6,10 +6,11 @@ import initialWidgets from '../data/widgets';
 import './Builder.css';
 
 // Builder is the main workspace page.
-// It OWNS three pieces of state:
-//   1. profile         — the user's name, role, bio, initials
-//   2. widgets         — the array of widget cards in the Bento grid
-//   3. editingWidgetId — which widget is currently being edited (null = none)
+// It OWNS four pieces of state:
+//   1. profile          — the user's name, role, bio, initials
+//   2. widgets          — the array of widget cards in the Bento grid
+//   3. editingWidgetId  — which widget is currently being edited (null = none)
+//   4. isEditingProfile — true/false: is the Profile section active in the Editor?
 //
 // Builder passes data and functions DOWN to Editor and Preview through props.
 function Builder() {
@@ -29,6 +30,12 @@ function Builder() {
   // A number means that widget's id is currently selected for editing.
   const [editingWidgetId, setEditingWidgetId] = useState(null);
 
+  // ----- Profile editing state -----
+  // Just a true/false flag. The Profile form itself never moves or changes:
+  // this only tells the Editor to highlight the Profile section
+  // when the user clicks "Edit Profile" on the Profile card.
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+
   // ----- Find the widget being edited -----
   // .find() looks through the array and returns the FIRST object
   // where widget.id matches editingWidgetId.
@@ -38,6 +45,9 @@ function Builder() {
   );
 
   // ----- Add widget -----
+  // Every new widget also gets a default size of 'medium'
+  // so it always has a size the Bento grid can use.
+  // The user can change it later in the Editor.
   function addWidget(type) {
     let newWidget;
 
@@ -45,6 +55,7 @@ function Builder() {
       newWidget = {
         id: Date.now(),
         type: 'about',
+        size: 'medium',
         title: 'About',
         text: 'Tell people about yourself.',
       };
@@ -52,13 +63,20 @@ function Builder() {
       newWidget = {
         id: Date.now(),
         type: 'social',
+        size: 'medium',
         title: 'Connect',
-        links: ['GitHub'],
+        links: [
+          {
+            name: 'GitHub',
+            url: 'https://github.com/',
+          },
+        ],
       };
     } else if (type === 'project') {
       newWidget = {
         id: Date.now(),
         type: 'project',
+        size: 'medium',
         tag: 'Project',
         title: 'New Project',
         description: 'Add your project description.',
@@ -68,6 +86,7 @@ function Builder() {
       newWidget = {
         id: Date.now(),
         type: 'music',
+        size: 'medium',
         title: 'Now Playing',
         song: 'Song Name',
         artist: 'Artist Name',
@@ -76,7 +95,9 @@ function Builder() {
       newWidget = {
         id: Date.now(),
         type: 'image',
+        size: 'medium',
         title: 'Photo',
+        imageUrl: '',
       };
     }
 
@@ -92,6 +113,17 @@ function Builder() {
   // ----- Stop editing -----
   function stopEditingWidget() {
     setEditingWidgetId(null);
+  }
+
+  // ----- Start / stop editing the profile -----
+  // These only flip the isEditingProfile flag.
+  // The Profile inputs in the Editor stay exactly where they are.
+  function startEditingProfile() {
+    setIsEditingProfile(true);
+  }
+
+  function stopEditingProfile() {
+    setIsEditingProfile(false);
   }
 
   // ----- Update one field of one widget -----
@@ -154,6 +186,8 @@ function Builder() {
           <Editor
             profile={profile}
             onProfileChange={setProfile}
+            isEditingProfile={isEditingProfile}
+            onStopEditingProfile={stopEditingProfile}
             onAddWidget={addWidget}
             editingWidget={editingWidget}
             onUpdateWidget={updateWidget}
@@ -165,6 +199,7 @@ function Builder() {
           <Preview
             profile={profile}
             widgets={widgets}
+            onEditProfile={startEditingProfile}
             onEditWidget={startEditingWidget}
             onDeleteWidget={deleteWidget}
           />
