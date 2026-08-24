@@ -49,7 +49,10 @@
   letter-spacing: -0.02em;
 }
 
-.builder__preview-label {
+/* ---------- Preview / Back to Edit button ----------
+   Keeps the same pill look the old static label had,
+   plus hover and active states now that it is a real button. */
+.builder__preview-btn {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -57,6 +60,18 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background-color: var(--bg-card);
+  transition: color 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.builder__preview-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-1);
+  background-color: var(--bg-card-hover);
+}
+
+.builder__preview-btn:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Workspace (Editor + Preview) ---------- */
@@ -84,6 +99,19 @@
   justify-content: center;
 }
 
+/* ---------- Full preview mode ----------
+   Used when isPreviewMode is true in Builder.jsx.
+   The Editor is not rendered at all, so the Bento page
+   gets the whole width. A slightly larger max-width makes
+   it feel like a finished personal page instead of a panel. */
+.builder__preview-panel--full {
+  padding: 3rem 2rem;
+}
+
+.builder__preview-panel--full .preview {
+  max-width: 680px;
+}
+
 /* ---------- Responsive: stack on smaller screens ---------- */
 @media (max-width: 768px) {
   .builder__workspace {
@@ -99,6 +127,10 @@
   }
 
   .builder__preview-panel {
+    padding: 1.5rem;
+  }
+
+  .builder__preview-panel--full {
     padding: 1.5rem;
   }
 }

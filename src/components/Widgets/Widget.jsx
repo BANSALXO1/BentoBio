@@ -4,11 +4,12 @@
 //   - widget: one widget data object
 //   - onEdit: function to start editing this widget
 //   - onDelete: function to delete this widget
+//   - isPreviewMode: true when the Builder is in full preview mode
 //
 // Based on widget.type, it renders the correct card.
 // Each card now has small Edit and Delete buttons.
 
-function Widget({ widget, onEdit, onDelete }) {
+function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
 
   // ----- Card CSS classes -----
   // Every card gets three classes, built with a template literal:
@@ -22,7 +23,10 @@ function Widget({ widget, onEdit, onDelete }) {
 
   // ----- Widget controls (Edit + Delete buttons) -----
   // This JSX is reused inside every card type below.
-  const controls = (
+  //
+  // In preview mode we set controls to null, so React renders nothing
+  // and the card looks like part of a finished page.
+  const controls = isPreviewMode ? null : (
     <div className="widget__controls">
       <button
         className="widget__control-btn"

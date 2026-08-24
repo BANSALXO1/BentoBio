@@ -6,11 +6,12 @@ import initialWidgets from '../data/widgets';
 import './Builder.css';
 
 // Builder is the main workspace page.
-// It OWNS four pieces of state:
+// It OWNS five pieces of state:
 //   1. profile          — the user's name, role, bio, initials
 //   2. widgets          — the array of widget cards in the Bento grid
 //   3. editingWidgetId  — which widget is currently being edited (null = none)
 //   4. isEditingProfile — true/false: is the Profile section active in the Editor?
+//   5. isPreviewMode    — true/false: hide the Editor and show only the Bento page
 //
 // Builder passes data and functions DOWN to Editor and Preview through props.
 function Builder() {
@@ -35,6 +36,15 @@ function Builder() {
   // this only tells the Editor to highlight the Profile section
   // when the user clicks "Edit Profile" on the Profile card.
   const [isEditingProfile, setIsEditingProfile] = useState(false);
+
+  // ----- Preview mode state -----
+  // false → normal Builder: Editor on the left, Preview on the right.
+  // true  → full preview: the Editor is hidden and only the Bento page shows.
+  //
+  // This is only a true/false flag. The profile and widgets state above
+  // is NOT copied or reset, so every edit the user made is still there
+  // when they switch back to editing.
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   // ----- Find the widget being edited -----
   // .find() looks through the array and returns the FIRST object
@@ -175,36 +185,68 @@ function Builder() {
           <span className="builder__logo-text">BentoBio</span>
         </Link>
 
+        {/* The same button switches preview mode on and off.
+            Its label changes depending on isPreviewMode. */}
         <div className="builder__topbar-actions">
-          <span className="builder__preview-label">Preview</span>
+          {isPreviewMode ? (
+            <button
+              className="builder__preview-btn"
+              onClick={() => setIsPreviewMode(false)}
+            >
+              ← Back to Edit
+            </button>
+          ) : (
+            <button
+              className="builder__preview-btn"
+              onClick={() => setIsPreviewMode(true)}
+            >
+              Preview
+            </button>
+          )}
         </div>
       </header>
 
-      {/* ===== Main workspace: Editor + Preview ===== */}
-      <div className="builder__workspace">
-        <aside className="builder__editor-panel">
-          <Editor
-            profile={profile}
-            onProfileChange={setProfile}
-            isEditingProfile={isEditingProfile}
-            onStopEditingProfile={stopEditingProfile}
-            onAddWidget={addWidget}
-            editingWidget={editingWidget}
-            onUpdateWidget={updateWidget}
-            onStopEditing={stopEditingWidget}
-          />
-        </aside>
+      {/* ===== Main area =====
+          In preview mode we show ONLY the Preview component, centered,
+          with no Edit/Delete buttons on the cards.
+          Otherwise we show the normal Editor + Preview workspace.
 
-        <main className="builder__preview-panel">
+          Both branches read the SAME profile and widgets state,
+          so nothing is duplicated and nothing is lost when switching. */}
+      {isPreviewMode ? (
+        <main className="builder__preview-panel builder__preview-panel--full">
           <Preview
             profile={profile}
             widgets={widgets}
-            onEditProfile={startEditingProfile}
-            onEditWidget={startEditingWidget}
-            onDeleteWidget={deleteWidget}
+            isPreviewMode={isPreviewMode}
           />
         </main>
-      </div>
+      ) : (
+        <div className="builder__workspace">
+          <aside className="builder__editor-panel">
+            <Editor
+              profile={profile}
+              onProfileChange={setProfile}
+              isEditingProfile={isEditingProfile}
+              onStopEditingProfile={stopEditingProfile}
+              onAddWidget={addWidget}
+              editingWidget={editingWidget}
+              onUpdateWidget={updateWidget}
+              onStopEditing={stopEditingWidget}
+            />
+          </aside>
+
+          <main className="builder__preview-panel">
+            <Preview
+              profile={profile}
+              widgets={widgets}
+              onEditProfile={startEditingProfile}
+              onEditWidget={startEditingWidget}
+              onDeleteWidget={deleteWidget}
+            />
+          </main>
+        </div>
+      )}
     </div>
   );
 }

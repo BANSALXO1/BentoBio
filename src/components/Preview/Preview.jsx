@@ -8,15 +8,20 @@ import './Preview.css';
 //   - onEditProfile: function that activates the Profile section in the Editor
 //   - onEditWidget: function to start editing a widget
 //   - onDeleteWidget: function to delete a widget
+//   - isPreviewMode: true when the Builder is in full preview mode
 //
 // Preview passes onEditWidget and onDeleteWidget to each Widget component
 // so the Edit/Delete buttons inside each card can call them.
+//
+// When isPreviewMode is true we hide those buttons, because the user is
+// looking at their finished page instead of editing it.
 function Preview({
   profile,
   widgets,
   onEditProfile,
   onEditWidget,
   onDeleteWidget,
+  isPreviewMode,
 }) {
   return (
     <div className="preview">
@@ -29,11 +34,13 @@ function Preview({
             It reuses the same button classes as the widget cards
             so it looks exactly like the Edit/Delete buttons. */}
         <div className="preview__card preview__card--profile">
-          <div className="widget__controls">
-            <button className="widget__control-btn" onClick={onEditProfile}>
-              Edit Profile
-            </button>
-          </div>
+          {!isPreviewMode && (
+            <div className="widget__controls">
+              <button className="widget__control-btn" onClick={onEditProfile}>
+                Edit Profile
+              </button>
+            </div>
+          )}
           <div className="preview__avatar">{profile.initials}</div>
           <h2 className="preview__name">{profile.name}</h2>
           <p className="preview__role">{profile.role}</p>
@@ -47,6 +54,7 @@ function Preview({
             widget={widget}
             onEdit={onEditWidget}
             onDelete={onDeleteWidget}
+            isPreviewMode={isPreviewMode}
           />
         ))}
 
