@@ -7,7 +7,8 @@ import './Home.css';
 // it uses <Link to="/builder"> to go to the Builder page.
 //
 // The page is built from five parts, top to bottom:
-//   1. Hero            — headline, description and the first CTA
+//   1. Hero            — headline, description, the first CTA and a
+//                        static Bento showcase (example page)
 //   2. Why BentoBio?   — four feature cards
 //   3. How It Works    — three simple steps
 //   4. Final CTA       — a second "Create My Bento" button
@@ -55,14 +56,67 @@ function Home() {
           <span className="home__cta-arrow">→</span>
         </Link>
 
-        {/* ===== Decorative bento grid preview ===== */}
-        <section className="home__preview" aria-label="Bento grid preview">
-          <div className="home__bento-grid">
-            <div className="home__bento-card home__bento-card--wide" />
-            <div className="home__bento-card" />
-            <div className="home__bento-card" />
-            <div className="home__bento-card" />
-            <div className="home__bento-card home__bento-card--wide" />
+        {/* ===== Bento showcase =====
+            A small STATIC example of a finished BentoBio page.
+            It is only marketing content: plain JSX + CSS, no state,
+            and it does NOT use the real Preview or Widget components. */}
+        <section className="home__preview" aria-label="Example BentoBio page">
+          <p className="home__preview-label">A glimpse of your personal space</p>
+
+          <div className="home__showcase">
+            {/* ----- Profile (biggest card: 2 columns x 2 rows) ----- */}
+            <div className="home__showcase-card home__showcase-card--profile">
+              <div className="home__showcase-avatar">PB</div>
+              <p className="home__showcase-name">Pratham Bansal</p>
+              <p className="home__showcase-role">CSE • AIML Student</p>
+              <p className="home__showcase-bio">Building things with code.</p>
+            </div>
+
+            {/* ----- Social (tall card: 1 column x 2 rows) -----
+                These are plain spans, not real links, because the
+                showcase is only a picture of what a page looks like. */}
+            <div className="home__showcase-card home__showcase-card--social">
+              <span className="home__showcase-tag">Connect</span>
+              <div className="home__showcase-links">
+                <span className="home__showcase-link-item">GitHub ↗</span>
+                <span className="home__showcase-link-item">LinkedIn ↗</span>
+                <span className="home__showcase-link-item">Instagram ↗</span>
+              </div>
+            </div>
+
+            {/* ----- Project (wide card: 2 columns x 1 row) ----- */}
+            <div className="home__showcase-card home__showcase-card--project">
+              <span className="home__showcase-tag">Featured Project</span>
+              <p className="home__showcase-title">BentoBio</p>
+              <p className="home__showcase-text">
+                A personal portfolio builder.
+              </p>
+              <span className="home__showcase-link">View project →</span>
+            </div>
+
+            {/* ----- Now Playing (small card: 1 column x 1 row) ----- */}
+            <div className="home__showcase-card home__showcase-card--music">
+              {/* Static equalizer bars — decoration only, no animation */}
+              <span className="home__showcase-eq" aria-hidden="true">
+                <span className="home__showcase-eq-bar" />
+                <span className="home__showcase-eq-bar" />
+                <span className="home__showcase-eq-bar" />
+                <span className="home__showcase-eq-bar" />
+              </span>
+              <span className="home__showcase-tag">Now Playing</span>
+              <p className="home__showcase-song">Midnight City</p>
+              <p className="home__showcase-artist">M83</p>
+            </div>
+
+            {/* ----- About (full width: 3 columns x 1 row) ----- */}
+            <div className="home__showcase-card home__showcase-card--about">
+              <span className="home__showcase-tag">About</span>
+              <div className="home__showcase-about-lines">
+                <span>Build your profile.</span>
+                <span>Show your work.</span>
+                <span>Share your links.</span>
+              </div>
+            </div>
           </div>
         </section>
       </main>
