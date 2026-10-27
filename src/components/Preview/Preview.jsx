@@ -1,20 +1,8 @@
 import Widget from '../Widgets/Widget';
 import './Preview.css';
 
-// Preview is the right panel of the Builder.
-// It receives:
-//   - profile: live profile data (for the Profile card)
-//   - widgets: array of widget objects (for all other cards)
-//   - onEditProfile: function that activates the Profile section in the Editor
-//   - onEditWidget: function to start editing a widget
-//   - onDeleteWidget: function to delete a widget
-//   - isPreviewMode: true when the Builder is in full preview mode
-//
-// Preview passes onEditWidget and onDeleteWidget to each Widget component
-// so the Edit/Delete buttons inside each card can call them.
-//
-// When isPreviewMode is true we hide those buttons, because the user is
-// looking at their finished page instead of editing it.
+// Right panel of the Builder — profile card plus the widget grid.
+// Edit/Delete buttons are hidden in preview mode.
 function Preview({
   profile,
   widgets,
@@ -27,12 +15,8 @@ function Preview({
     <div className="preview">
       <div className="preview__grid">
 
-        {/* ===== Profile card — uses live state from Builder =====
-            The Edit Profile button does NOT contain a form.
-            It only tells Builder to activate the Profile section
-            that already exists in the Editor panel.
-            It reuses the same button classes as the widget cards
-            so it looks exactly like the Edit/Delete buttons. */}
+        {/* Edit Profile only highlights the Profile section in the
+            Editor, the form itself lives over there */}
         <div className="preview__card preview__card--profile">
           {!isPreviewMode && (
             <div className="widget__controls">
@@ -47,7 +31,6 @@ function Preview({
           <p className="preview__bio">{profile.bio}</p>
         </div>
 
-        {/* ===== Widget cards ===== */}
         {widgets.map((widget) => (
           <Widget
             key={widget.id}

@@ -10,10 +10,14 @@ Build a beautiful, grid-based personal page with a live preview — all in your 
 - ✏️ Personal profile editor (name, role, bio, avatar)
 - 👁️ Live portfolio preview — changes appear instantly
 - 🧩 Add widgets (About, Social, Project, Music, Image)
-- ✏️ Edit widgets inline with type-specific fields
-- 🗑️ Delete widgets
+- ✏️ Validated profile and type-specific widget forms
+- 💾 Browser-based async load/save states with error recovery
+- 🗑️ Confirmed widget deletion with toast feedback
 - 📐 Bento-style CSS Grid layout
-- 🔗 React Router with clean URL routing
+- 🔗 Multi-page React Router workspace
+- 🗂️ Dashboard, template, settings, and searchable widget-management pages
+- 🔎 Search, filter, and sort widgets without changing page layout
+- 🧠 React Context API shared state with clear global/local state separation
 - 🚫 Custom 404 page
 - 📱 Responsive design
 
@@ -25,6 +29,9 @@ Build a beautiful, grid-based personal page with a live preview — all in your 
 - JSX
 - CSS
 - [ESLint](https://eslint.org/)
+- [React Router](https://reactrouter.com/)
+- React Context API
+- [Redux Toolkit](https://redux-toolkit.js.org/) with React Redux
 
 ## Getting Started
 
@@ -54,7 +61,11 @@ The app will be available at `http://localhost:5173/`.
 | Route | Page |
 |-------|------|
 | `/` | Home — landing page |
-| `/builder` | Builder — editor + live preview |
+| `/dashboard` | Dashboard — workspace overview |
+| `/builder` | Builder — editor + live preview and save status |
+| `/widgets` | Widgets — search, filter, and sort workspace cards |
+| `/templates` | Templates — layout directions |
+| `/settings` | Settings — tabbed workspace preferences |
 | `*` | 404 — page not found |
 
 ## Project Structure
@@ -62,23 +73,46 @@ The app will be available at `http://localhost:5173/`.
 ```
 src/
 ├── components/
-│   ├── Editor/        # Left panel — profile form + add/edit widgets
-│   ├── Preview/       # Right panel — Bento grid with live preview
-│   └── Widgets/       # Reusable Widget component (renders by type)
+│   ├── AppLayout/     # Shared workspace layout
+│   ├── AppNavigation/ # Responsive workspace navigation
+│   ├── Editor/        # Profile and widget forms
+│   ├── FormControls/  # Reusable fields and controls
+│   ├── Modal/         # Accessible confirmation dialog
+│   ├── Preview/       # Bento grid with live preview
+│   ├── Toast/         # Notification viewport
+│   └── Widgets/       # Widget renderer by type
 │
 ├── data/
 │   └── widgets.js     # Initial widget data array
 │
-├── pages/
-│   ├── Home.jsx       # Landing page
-│   ├── Builder.jsx    # Main workspace (owns profile + widget state)
-│   └── NotFound.jsx   # 404 page
+├── hooks/
+│   ├── useBento.js          # Read shared Bento workspace context
+│   ├── useFormValidation.js # Reusable form validation logic
+├── context/
+│   ├── BentoContext.jsx     # Shared profile, widget, loading, and save state
+│   └── bentoContext.js      # Bento context object
+├── redux/
+│   ├── store.js             # Redux Toolkit store configuration
+│   └── toastSlice.js        # Global toast actions and state
+├── services/
+│   └── bentoService.js # Async browser-storage service
+├── utils/
+│   └── validation.js
 │
-├── App.jsx            # React Router setup
+├── pages/
+│   ├── Home.jsx
+│   ├── Dashboard.jsx
+│   ├── Builder.jsx
+│   ├── Widgets.jsx
+│   ├── Templates.jsx
+│   ├── Settings.jsx
+│   └── NotFound.jsx
+│
+├── App.jsx            # Routes and app-level async states
 ├── main.jsx           # App entry point
 └── index.css          # Global CSS variables and base styles
 ```
 
 ## Project Status
 
-The core builder workflow through widget CRUD (Create, Read, Update, Delete) is implemented. More features will be added progressively.
+Phase 2 is complete: the project includes multi-page SPA navigation, React Context API workspace state, Redux Toolkit notification state, local async persistence, reusable forms and validation, interaction patterns, and widget search/filter/sort.

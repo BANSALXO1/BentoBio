@@ -1,31 +1,10 @@
-// Widget is a reusable component.
-//
-// It receives:
-//   - widget: one widget data object
-//   - onEdit: function to start editing this widget
-//   - onDelete: function to delete this widget
-//   - isPreviewMode: true when the Builder is in full preview mode
-//
-// Based on widget.type, it renders the correct card.
-// Each card now has small Edit and Delete buttons.
-
+// Renders one card. widget.type decides which layout gets returned.
 function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
 
-  // ----- Card CSS classes -----
-  // Every card gets three classes, built with a template literal:
-  //   preview__card            → the base card style (background, border, padding)
-  //   preview__card--{type}    → the look of this widget type
-  //   preview__card--{size}    → how much grid space it takes
-  //
-  // Example for a wide project card:
-  //   "preview__card preview__card--project preview__card--wide"
+  // base card + type look + grid size
   const cardClass = `preview__card preview__card--${widget.type} preview__card--${widget.size}`;
 
-  // ----- Widget controls (Edit + Delete buttons) -----
-  // This JSX is reused inside every card type below.
-  //
-  // In preview mode we set controls to null, so React renders nothing
-  // and the card looks like part of a finished page.
+  // reused in every card below, null in preview mode
   const controls = isPreviewMode ? null : (
     <div className="widget__controls">
       <button
@@ -43,7 +22,7 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     </div>
   );
 
-  // ----- About card -----
+  // About card
   if (widget.type === 'about') {
     return (
       <div className={cardClass}>
@@ -54,9 +33,7 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // ----- Social card -----
-  // widget.links is an array of small objects: { name, url }
-  // Each one becomes a real link that opens in a new tab.
+  // Social card — each link is { name, url } and opens in a new tab
   if (widget.type === 'social') {
     return (
       <div className={cardClass}>
@@ -79,7 +56,7 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // ----- Project card -----
+  // Project card
   if (widget.type === 'project') {
     return (
       <div className={cardClass}>
@@ -92,7 +69,7 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // ----- Music card -----
+  // Music card
   if (widget.type === 'music') {
     return (
       <div className={cardClass}>
@@ -110,9 +87,7 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // ----- Image card -----
-  // If widget.imageUrl has something in it, show the real picture.
-  // If it is an empty string, show the placeholder instead.
+  // Image card — empty imageUrl falls back to the placeholder
   if (widget.type === 'image') {
     return (
       <div className={cardClass}>

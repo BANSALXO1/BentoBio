@@ -53,8 +53,7 @@
   border-color: var(--border-hover);
 }
 
-/* Highlight used when the Profile section is active
-   (after clicking "Edit Profile" on the Profile card) */
+/* highlight for the active Profile section */
 .editor__section-card--active {
   border-color: var(--accent-1);
   box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
@@ -70,101 +69,6 @@
   color: var(--accent-2);
   border: 1px solid var(--accent-2);
   border-radius: var(--radius-sm);
-}
-
-.editor__placeholder-text {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* ---------- Form fields ---------- */
-.editor__field {
-  margin-bottom: 0.9rem;
-}
-
-/* Remove bottom margin from the last field */
-.editor__field:last-child {
-  margin-bottom: 0;
-}
-
-.editor__label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-/* ---------- Text input ---------- */
-.editor__input {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.85rem;
-  font-family: inherit;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.editor__input:focus {
-  border-color: var(--accent-1);
-  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
-}
-
-/* Small variant for short inputs like initials */
-.editor__input--small {
-  max-width: 80px;
-  text-align: center;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-
-/* ---------- Textarea ---------- */
-.editor__textarea {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.85rem;
-  font-family: inherit;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  outline: none;
-  resize: vertical;
-  min-height: 60px;
-  line-height: 1.5;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.editor__textarea:focus {
-  border-color: var(--accent-1);
-  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
-}
-
-/* ---------- Select (widget size) ---------- */
-.editor__select {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.85rem;
-  font-family: inherit;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.editor__select:focus {
-  border-color: var(--accent-1);
-  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
 }
 
 /* ---------- Add Widget section ---------- */
@@ -209,9 +113,7 @@
   margin-bottom: 0.8rem;
 }
 
-/* ---------- Social link rows ----------
-   One small block per link: name + Remove on top,
-   then the name input and the URL input. */
+/* ---------- Social link rows ---------- */
 .editor__link-row {
   display: flex;
   flex-direction: column;

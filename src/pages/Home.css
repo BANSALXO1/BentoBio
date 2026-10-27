@@ -2,7 +2,7 @@
    Home Page Styles
    ============================================= */
 
-/* ---------- Page wrapper ---------- */
+/* Page wrapper */
 .home {
   position: relative;
   min-height: 100vh;
@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-/* ---------- Background orbs ---------- */
+/* Background orbs */
 .home__bg {
   position: fixed;
   inset: 0;
@@ -68,6 +68,8 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
 }
 
 .home__logo-icon {
@@ -83,6 +85,45 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+}
+
+.home__nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home__nav-link,
+.home__nav-start {
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.home__nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.home__nav-start {
+  color: #fff;
+  background: rgba(124, 92, 252, 0.75);
+}
+
+.home__nav-start:hover {
+  background: var(--accent-1);
+  transform: translateY(-1px);
+}
+
+.home__logo:focus-visible,
+.home__nav-link:focus-visible,
+.home__nav-start:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
 }
 
 /* ---------- Hero section ---------- */
@@ -243,12 +284,7 @@
 
 /* =============================================
    Bento showcase (static marketing example)
-   =============================================
-   A miniature version of a finished BentoBio page.
-   It reuses the same colors, borders, radius and accents
-   as the real Preview so the landing page and the product
-   look like the same website. It is plain CSS only —
-   nothing here is connected to the Builder. */
+   ============================================= */
 
 .home__preview {
   margin-top: 4.5rem;
@@ -267,16 +303,7 @@
   margin-bottom: 1rem;
 }
 
-/* ---------- The Bento arrangement ----------
-   Three columns. Each card asks for a different number of
-   columns and rows, which is what creates the Bento look:
-
-     profile  2 cols x 2 rows   (biggest)
-     social   1 col  x 2 rows   (tall)
-     project  2 cols x 1 row    (wide)
-     music    1 col  x 1 row    (small)
-     about    3 cols x 1 row    (full width)
-   ------------------------------------------ */
+/* ---------- The Bento arrangement ---------- */
 .home__showcase {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -421,7 +448,7 @@
 }
 
 /* ---------- Music card ---------- */
-/* Static equalizer bars — different heights, no animation */
+/* static bars, no animation here */
 .home__showcase-eq {
   display: flex;
   align-items: flex-end;
@@ -464,9 +491,7 @@
   color: var(--text-secondary);
 }
 
-/* ---------- About card ----------
-   The three short lines sit in a row on wider screens
-   and wrap onto their own lines when space runs out. */
+/* ---------- About card ---------- */
 .home__showcase-about-lines {
   display: flex;
   flex-wrap: wrap;
@@ -478,8 +503,7 @@
 /* =============================================
    Landing page sections below the hero
    =============================================
-   All of these sit above the background orbs,
-   so they need position: relative and a z-index. */
+   These need position + z-index to sit above the orbs. */
 
 .home__section {
   position: relative;
@@ -506,10 +530,7 @@
   margin: 0 auto 2.5rem;
 }
 
-/* ---------- Section A: feature cards ----------
-   Four cards side by side on desktop.
-   They reuse the same card background, border and radius
-   as the Bento cards so the page stays one design. */
+/* ---------- Feature cards ---------- */
 .home__features {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -573,7 +594,6 @@
   transform: translateY(-3px);
 }
 
-/* The step number reuses the purple → teal gradient */
 .home__step-number {
   display: flex;
   align-items: center;
@@ -680,9 +700,7 @@
     margin-top: 3rem;
   }
 
-  /* ---------- Showcase on tablets: two columns ----------
-     Profile, project and about go full width.
-     Social and music share the middle row. */
+  /* showcase drops to two columns on tablets */
   .home__showcase {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -709,13 +727,12 @@
     grid-column: span 2;
   }
 
-  /* Social links sit in a row once the card is wider than it is tall */
+  /* links go in a row once the card is wide */
   .home__showcase-links {
     flex-direction: row;
     flex-wrap: wrap;
   }
 
-  /* New sections: fewer columns and tighter spacing on tablets */
   .home__section {
     padding: 3.5rem 1.5rem 0;
   }
@@ -729,7 +746,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Steps stack into one column so the text stays readable */
+  /* steps stack on tablets */
   .home__steps {
     grid-template-columns: 1fr;
   }
@@ -744,6 +761,16 @@
 }
 
 @media (max-width: 480px) {
+  .home__nav {
+    padding: 1rem;
+  }
+
+  .home__nav-link,
+  .home__nav-start {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.74rem;
+  }
+
   .home__title {
     font-size: 2rem;
   }
@@ -772,9 +799,7 @@
     grid-template-columns: 1fr;
   }
 
-  /* ---------- Showcase on phones: one column ----------
-     Every card stacks and spans the single column, so nothing
-     is squeezed and there is no horizontal overflow. */
+  /* showcase goes single column on phones */
   .home__showcase {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,97 @@
+.app-state {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(124, 92, 252, 0.16), transparent 32%),
+    radial-gradient(circle at 10% 90%, rgba(0, 210, 198, 0.12), transparent 30%),
+    var(--bg-primary);
+}
+
+.app-state__card {
+  width: min(100%, 440px);
+  padding: 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.app-state__spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto 1.1rem;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-2);
+  border-radius: 50%;
+  animation: app-state-spin 0.8s linear infinite;
+}
+
+.app-state__eyebrow {
+  color: var(--accent-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.app-state__title {
+  margin-top: 0.55rem;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.app-state__message {
+  margin-top: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.app-state__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.app-state__button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.app-state__button--primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+
+.app-state__button:hover {
+  border-color: var(--accent-1);
+  background: rgba(124, 92, 252, 0.14);
+}
+
+.app-state__button--primary:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, #6e50e8, #00baaf);
+}
+
+.app-state__button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@keyframes app-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

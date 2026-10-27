@@ -1,133 +1,75 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import Editor from '../components/Editor/Editor';
+import Modal from '../components/Modal/Modal';
 import Preview from '../components/Preview/Preview';
-import initialWidgets from '../data/widgets';
+import useBento from '../hooks/useBento';
+import { showToast as showToastAction } from '../redux/toastSlice';
 import './Builder.css';
 
-// Builder is the main workspace page.
-// It OWNS five pieces of state:
-//   1. profile          — the user's name, role, bio, initials
-//   2. widgets          — the array of widget cards in the Bento grid
-//   3. editingWidgetId  — which widget is currently being edited (null = none)
-//   4. isEditingProfile — true/false: is the Profile section active in the Editor?
-//   5. isPreviewMode    — true/false: hide the Editor and show only the Bento page
-//
-// Builder passes data and functions DOWN to Editor and Preview through props.
 function Builder() {
-  // ----- Profile state -----
-  const [profile, setProfile] = useState({
-    name: 'Your Name',
-    role: 'Creative Developer',
-    bio: 'Building things for the web.',
-    initials: 'JD',
-  });
+  const {
+    profile,
+    widgets,
+    updateProfile,
+    addWidget,
+    updateWidget,
+    deleteWidget,
+    isDirty,
+    saveStatus,
+    saveError,
+    saveBento,
+  } = useBento();
+  const dispatch = useDispatch();
+  const showToast = useCallback(
+    (notification) => dispatch(showToastAction(notification)),
+    [dispatch]
+  );
 
-  // ----- Widgets state -----
-  const [widgets, setWidgets] = useState(initialWidgets);
-
-  // ----- Editing state -----
-  // null means no widget is being edited.
-  // A number means that widget's id is currently selected for editing.
+  // These states only control this workspace, so they remain local.
   const [editingWidgetId, setEditingWidgetId] = useState(null);
-
-  // ----- Profile editing state -----
-  // Just a true/false flag. The Profile form itself never moves or changes:
-  // this only tells the Editor to highlight the Profile section
-  // when the user clicks "Edit Profile" on the Profile card.
   const [isEditingProfile, setIsEditingProfile] = useState(false);
-
-  // ----- Preview mode state -----
-  // false → normal Builder: Editor on the left, Preview on the right.
-  // true  → full preview: the Editor is hidden and only the Bento page shows.
-  //
-  // This is only a true/false flag. The profile and widgets state above
-  // is NOT copied or reset, so every edit the user made is still there
-  // when they switch back to editing.
   const [isPreviewMode, setIsPreviewMode] = useState(false);
+  const [widgetPendingDeletion, setWidgetPendingDeletion] = useState(null);
+  const previousSaveStatus = useRef(saveStatus);
 
-  // ----- Find the widget being edited -----
-  // .find() looks through the array and returns the FIRST object
-  // where widget.id matches editingWidgetId.
-  // If nothing matches (or editingWidgetId is null), it returns undefined.
+  useEffect(() => {
+    if (saveStatus === previousSaveStatus.current) {
+      return;
+    }
+
+    if (saveStatus === 'success') {
+      showToast({
+        title: 'Workspace saved',
+        message: 'Your latest Bento changes are stored in this browser.',
+        variant: 'success',
+      });
+    }
+
+    if (saveStatus === 'error') {
+      showToast({
+        title: 'Save failed',
+        message: saveError || 'Your changes are still available in the editor.',
+        variant: 'error',
+      });
+    }
+
+    previousSaveStatus.current = saveStatus;
+  }, [saveError, saveStatus, showToast]);
+
+  // undefined when nothing is being edited
   const editingWidget = widgets.find(
     (widget) => widget.id === editingWidgetId
   );
 
-  // ----- Add widget -----
-  // Every new widget also gets a default size of 'medium'
-  // so it always has a size the Bento grid can use.
-  // The user can change it later in the Editor.
-  function addWidget(type) {
-    let newWidget;
-
-    if (type === 'about') {
-      newWidget = {
-        id: Date.now(),
-        type: 'about',
-        size: 'medium',
-        title: 'About',
-        text: 'Tell people about yourself.',
-      };
-    } else if (type === 'social') {
-      newWidget = {
-        id: Date.now(),
-        type: 'social',
-        size: 'medium',
-        title: 'Connect',
-        links: [
-          {
-            name: 'GitHub',
-            url: 'https://github.com/',
-          },
-        ],
-      };
-    } else if (type === 'project') {
-      newWidget = {
-        id: Date.now(),
-        type: 'project',
-        size: 'medium',
-        tag: 'Project',
-        title: 'New Project',
-        description: 'Add your project description.',
-        linkText: 'View project →',
-      };
-    } else if (type === 'music') {
-      newWidget = {
-        id: Date.now(),
-        type: 'music',
-        size: 'medium',
-        title: 'Now Playing',
-        song: 'Song Name',
-        artist: 'Artist Name',
-      };
-    } else if (type === 'image') {
-      newWidget = {
-        id: Date.now(),
-        type: 'image',
-        size: 'medium',
-        title: 'Photo',
-        imageUrl: '',
-      };
-    }
-
-    setWidgets([...widgets, newWidget]);
-  }
-
-  // ----- Start editing a widget -----
-  // Sets which widget is being edited by storing its id.
   function startEditingWidget(id) {
     setEditingWidgetId(id);
   }
 
-  // ----- Stop editing -----
   function stopEditingWidget() {
     setEditingWidgetId(null);
   }
 
-  // ----- Start / stop editing the profile -----
-  // These only flip the isEditingProfile flag.
-  // The Profile inputs in the Editor stay exactly where they are.
   function startEditingProfile() {
     setIsEditingProfile(true);
   }
@@ -136,58 +78,83 @@ function Builder() {
     setIsEditingProfile(false);
   }
 
-  // ----- Update one field of one widget -----
-  // .map() loops through EVERY widget in the array.
-  // When we find the one with the matching id, we create a NEW object
-  // with the updated field. All other widgets stay the same.
-  //
-  // [field] is a computed property name — it lets us use a variable
-  // as the property name. For example:
-  //   field = 'title'  →  { ...widget, title: value }
-  //   field = 'song'   →  { ...widget, song: value }
-  function updateWidget(id, field, value) {
-    const updatedWidgets = widgets.map((widget) => {
-      if (widget.id === id) {
-        return {
-          ...widget,
-          [field]: value,
-        };
-      }
-      return widget;
-    });
+  function handleAddWidget(type) {
+    const widgetLabels = {
+      about: 'About',
+      social: 'Social',
+      project: 'Project',
+      music: 'Music',
+      image: 'Image',
+    };
 
-    setWidgets(updatedWidgets);
+    addWidget(type);
+    showToast({
+      title: `${widgetLabels[type]} widget added`,
+      message: 'Use its Edit button in the preview to customize it.',
+      variant: 'success',
+    });
   }
 
-  // ----- Delete a widget -----
-  // .filter() creates a NEW array that includes every widget
-  // EXCEPT the one with the matching id.
-  //
-  // If we're currently editing the deleted widget, stop editing.
-  function deleteWidget(id) {
-    const remainingWidgets = widgets.filter(
-      (widget) => widget.id !== id
-    );
+  function requestWidgetDeletion(id) {
+    const widget = widgets.find((currentWidget) => currentWidget.id === id);
 
-    setWidgets(remainingWidgets);
-
-    if (editingWidgetId === id) {
-      setEditingWidgetId(null);
+    if (widget) {
+      setWidgetPendingDeletion(widget);
     }
   }
 
-  return (
-    <div className="builder">
-      {/* ===== Top bar ===== */}
-      <header className="builder__topbar">
-        <Link to="/" className="builder__logo">
-          <span className="builder__logo-icon">⬡</span>
-          <span className="builder__logo-text">BentoBio</span>
-        </Link>
+  const closeWidgetDeletion = useCallback(() => {
+    setWidgetPendingDeletion(null);
+  }, []);
 
-        {/* The same button switches preview mode on and off.
-            Its label changes depending on isPreviewMode. */}
+  function confirmWidgetDeletion() {
+    if (!widgetPendingDeletion) {
+      return;
+    }
+
+    deleteWidget(widgetPendingDeletion.id);
+
+    if (editingWidgetId === widgetPendingDeletion.id) {
+      setEditingWidgetId(null);
+    }
+
+    showToast({
+      title: 'Widget deleted',
+      message: `${widgetPendingDeletion.title || 'The widget'} was removed from your Bento.`,
+      variant: 'success',
+    });
+    closeWidgetDeletion();
+  }
+
+  const isSaving = saveStatus === 'saving';
+  const saveButtonLabel = isSaving
+    ? 'Saving…'
+    : saveStatus === 'error'
+      ? 'Retry save'
+      : 'Save changes';
+
+  return (
+    <section className="builder">
+      <header className="builder__toolbar">
+        <div>
+          <p className="builder__eyebrow">Personal page workspace</p>
+          <h1 className="builder__title">Build your Bento</h1>
+        </div>
         <div className="builder__topbar-actions">
+          {isDirty && !isSaving && saveStatus !== 'error' && (
+            <span className="builder__save-status">Unsaved changes</span>
+          )}
+          {saveStatus === 'success' && !isDirty && (
+            <span className="builder__save-status builder__save-status--success">Saved</span>
+          )}
+          {saveError && <span className="builder__save-error" role="alert">{saveError}</span>}
+          <button
+            className="builder__save-btn"
+            onClick={saveBento}
+            disabled={!isDirty || isSaving}
+          >
+            {saveButtonLabel}
+          </button>
           {isPreviewMode ? (
             <button
               className="builder__preview-btn"
@@ -206,13 +173,8 @@ function Builder() {
         </div>
       </header>
 
-      {/* ===== Main area =====
-          In preview mode we show ONLY the Preview component, centered,
-          with no Edit/Delete buttons on the cards.
-          Otherwise we show the normal Editor + Preview workspace.
-
-          Both branches read the SAME profile and widgets state,
-          so nothing is duplicated and nothing is lost when switching. */}
+      {/* both branches read the same state, so nothing is lost
+          when switching modes */}
       {isPreviewMode ? (
         <main className="builder__preview-panel builder__preview-panel--full">
           <Preview
@@ -226,10 +188,10 @@ function Builder() {
           <aside className="builder__editor-panel">
             <Editor
               profile={profile}
-              onProfileChange={setProfile}
+              onProfileChange={updateProfile}
               isEditingProfile={isEditingProfile}
               onStopEditingProfile={stopEditingProfile}
-              onAddWidget={addWidget}
+              onAddWidget={handleAddWidget}
               editingWidget={editingWidget}
               onUpdateWidget={updateWidget}
               onStopEditing={stopEditingWidget}
@@ -242,12 +204,28 @@ function Builder() {
               widgets={widgets}
               onEditProfile={startEditingProfile}
               onEditWidget={startEditingWidget}
-              onDeleteWidget={deleteWidget}
+              onDeleteWidget={requestWidgetDeletion}
             />
           </main>
         </div>
       )}
-    </div>
+
+      <Modal
+        isOpen={Boolean(widgetPendingDeletion)}
+        onClose={closeWidgetDeletion}
+        title="Delete this widget?"
+        description={`“${widgetPendingDeletion?.title || 'This widget'}” will be permanently removed from your Bento.`}
+      >
+        <div className="builder__modal-actions">
+          <button className="builder__modal-cancel" type="button" onClick={closeWidgetDeletion}>
+            Keep widget
+          </button>
+          <button className="builder__modal-delete" type="button" onClick={confirmWidgetDeletion}>
+            Delete widget
+          </button>
+        </div>
+      </Modal>
+    </section>
   );
 }
 

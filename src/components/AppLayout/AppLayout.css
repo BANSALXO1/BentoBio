@@ -1,0 +1,8 @@
+.app-layout {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.app-layout__content {
+  min-height: calc(100vh - 73px);
+}

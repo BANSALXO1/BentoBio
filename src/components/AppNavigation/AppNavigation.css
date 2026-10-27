@@ -1,0 +1,120 @@
+.app-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(17, 17, 25, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.app-navigation__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 1200px);
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.app-navigation__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.app-navigation__brand-icon {
+  font-size: 1.35rem;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-navigation__brand-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-navigation__links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.app-navigation__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.app-navigation__link {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-navigation__link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app-navigation__link--active {
+  color: var(--text-primary);
+  background: rgba(124, 92, 252, 0.16);
+}
+
+.app-navigation__avatar {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.app-navigation__brand:focus-visible,
+.app-navigation__link:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .app-navigation__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 0;
+    padding: 0.85rem 1rem 0.7rem;
+  }
+
+  .app-navigation__links {
+    flex: 1;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+
+  .app-navigation__actions {
+    width: 100%;
+  }
+
+  .app-navigation__account-label {
+    display: none;
+  }
+
+  .app-navigation__link {
+    flex: 0 0 auto;
+  }
+}

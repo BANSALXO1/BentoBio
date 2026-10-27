@@ -1,0 +1,121 @@
+.templates {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+.templates__header {
+  max-width: 680px;
+}
+
+.templates__eyebrow,
+.templates__coming-soon {
+  color: var(--accent-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.templates__header h1 {
+  margin-top: 0.65rem;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.templates__header > p:last-child {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+}
+
+.templates__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.templates__card {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.templates__card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+}
+
+.templates__visual {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 58px);
+  gap: 0.45rem;
+  min-height: 145px;
+  padding: 1rem;
+  background: #171720;
+}
+
+.templates__visual--violet {
+  background: linear-gradient(135deg, rgba(124, 92, 252, 0.23), #171720 65%);
+}
+
+.templates__visual--teal {
+  background: linear-gradient(135deg, rgba(0, 210, 198, 0.2), #171720 65%);
+}
+
+.templates__visual--coral {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), #171720 65%);
+}
+
+.templates__block {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.templates__block--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.templates__block--small {
+  grid-column: span 1;
+}
+
+.templates__block--wide {
+  grid-column: span 2;
+}
+
+.templates__card-content {
+  padding: 1.2rem;
+}
+
+.templates__card-content h2 {
+  margin-top: 0.45rem;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.templates__card-content p {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .templates__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .templates__visual {
+    grid-template-rows: repeat(2, 72px);
+  }
+}

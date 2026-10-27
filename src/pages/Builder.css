@@ -6,52 +6,129 @@
 .builder {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: calc(100vh - 73px);
   background-color: var(--bg-primary);
 }
 
-/* ---------- Top bar ---------- */
-.builder__topbar {
+/* ---------- Workspace toolbar ---------- */
+.builder__toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.5rem;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-secondary);
 }
 
-.builder__logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.builder__eyebrow {
+  color: var(--accent-2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.builder__title {
   color: var(--text-primary);
-  text-decoration: none;
-  padding: 0.3rem 0.5rem;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.2s ease;
-}
-
-.builder__logo:hover {
-  background-color: var(--bg-card);
-}
-
-.builder__logo-icon {
-  font-size: 1.3rem;
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.builder__logo-text {
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-/* ---------- Preview / Back to Edit button ----------
-   Keeps the same pill look the old static label had,
-   plus hover and active states now that it is a real button. */
+.builder__topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.builder__save-status,
+.builder__save-error {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.builder__save-status--success {
+  color: var(--accent-2);
+}
+
+.builder__save-error {
+  max-width: 240px;
+  color: #ff8b8b;
+  line-height: 1.35;
+}
+
+.builder__save-btn {
+  padding: 0.38rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.builder__save-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(124, 92, 252, 0.3);
+}
+
+.builder__save-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.builder__save-btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.builder__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.builder__modal-cancel,
+.builder__modal-delete {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.builder__modal-cancel {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.builder__modal-delete {
+  color: #fff;
+  border-color: #d95050;
+  background: #c84444;
+}
+
+.builder__modal-cancel:hover {
+  border-color: var(--accent-1);
+}
+
+.builder__modal-delete:hover {
+  background: #db5151;
+}
+
+.builder__modal-cancel:focus-visible,
+.builder__modal-delete:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* ---------- Preview / Back to Edit button ---------- */
 .builder__preview-btn {
   font-size: 0.85rem;
   font-weight: 500;
@@ -78,6 +155,7 @@
 .builder__workspace {
   display: flex;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -100,10 +178,7 @@
 }
 
 /* ---------- Full preview mode ----------
-   Used when isPreviewMode is true in Builder.jsx.
-   The Editor is not rendered at all, so the Bento page
-   gets the whole width. A slightly larger max-width makes
-   it feel like a finished personal page instead of a panel. */
+   Editor isn't rendered, so the grid gets the whole width. */
 .builder__preview-panel--full {
   padding: 3rem 2rem;
 }
@@ -114,6 +189,18 @@
 
 /* ---------- Responsive: stack on smaller screens ---------- */
 @media (max-width: 768px) {
+  .builder {
+    min-height: calc(100vh - 116px);
+  }
+
+  .builder__toolbar {
+    padding: 0.9rem 1rem;
+  }
+
+  .builder__topbar-actions {
+    justify-content: flex-start;
+  }
+
   .builder__workspace {
     flex-direction: column;
   }

@@ -1,9 +1,8 @@
+
 import { Link } from 'react-router-dom';
 import './NotFound.css';
 
-// NotFound is shown when the user visits a URL that doesn't exist.
-// For example: /hello, /random, /anything-else
-// The Link takes them back to the Home page at /.
+// Shown for any URL that doesn't match a route
 function NotFound() {
   return (
     <div className="not-found">
