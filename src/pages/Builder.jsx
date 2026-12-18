@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import Editor from '../components/Editor/Editor';
+import Icon from '../components/Icon/Icon';
 import Modal from '../components/Modal/Modal';
 import Preview from '../components/Preview/Preview';
 import useBento from '../hooks/useBento';
 import { showToast as showToastAction } from '../redux/toastSlice';
 import './Builder.css';
+
+const widgetAddActions = [
+  { type: 'about', label: 'About' },
+  { type: 'social', label: 'Social' },
+  { type: 'project', label: 'Project' },
+  { type: 'music', label: 'Music' },
+  { type: 'image', label: 'Image' },
+];
 
 function Builder() {
   const {
@@ -26,7 +34,7 @@ function Builder() {
     [dispatch]
   );
 
-  // These states only control this workspace, so they remain local.
+  // Local workspace UI states
   const [editingWidgetId, setEditingWidgetId] = useState(null);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
@@ -57,21 +65,18 @@ function Builder() {
     previousSaveStatus.current = saveStatus;
   }, [saveError, saveStatus, showToast]);
 
-  // undefined when nothing is being edited
-  const editingWidget = widgets.find(
-    (widget) => widget.id === editingWidgetId
-  );
-
-  function startEditingWidget(id) {
-    setEditingWidgetId(id);
+  function toggleEditingWidget(id) {
+    setIsEditingProfile(false);
+    setEditingWidgetId((currentId) => (currentId === id ? null : id));
   }
 
   function stopEditingWidget() {
     setEditingWidgetId(null);
   }
 
-  function startEditingProfile() {
-    setIsEditingProfile(true);
+  function toggleEditingProfile() {
+    setEditingWidgetId(null);
+    setIsEditingProfile((currentValue) => !currentValue);
   }
 
   function stopEditingProfile() {
@@ -79,18 +84,17 @@ function Builder() {
   }
 
   function handleAddWidget(type) {
-    const widgetLabels = {
-      about: 'About',
-      social: 'Social',
-      project: 'Project',
-      music: 'Music',
-      image: 'Image',
-    };
+    const createdWidget = addWidget(type);
+    const label = widgetAddActions.find((item) => item.type === type)?.label || 'Widget';
 
-    addWidget(type);
+    if (createdWidget) {
+      setIsEditingProfile(false);
+      setEditingWidgetId(createdWidget.id);
+    }
+
     showToast({
-      title: `${widgetLabels[type]} widget added`,
-      message: 'Use its Edit button in the preview to customize it.',
+      title: `${label} widget added`,
+      message: 'Customize it directly below the new card.',
       variant: 'success',
     });
   }
@@ -137,9 +141,14 @@ function Builder() {
     <section className="builder">
       <header className="builder__toolbar">
         <div>
-          <p className="builder__eyebrow">Personal page workspace</p>
-          <h1 className="builder__title">Build your Bento</h1>
+          <h1 className="builder__title">
+            <span className="builder__slash" aria-hidden="true">/</span>builder
+          </h1>
+          <p className="builder__eyebrow">
+            Click Edit on any card to customize it directly below — no side scrolling.
+          </p>
         </div>
+
         <div className="builder__topbar-actions">
           {isDirty && !isSaving && saveStatus !== 'error' && (
             <span className="builder__save-status">Unsaved changes</span>
@@ -150,6 +159,7 @@ function Builder() {
           {saveError && <span className="builder__save-error" role="alert">{saveError}</span>}
           <button
             className="builder__save-btn"
+            type="button"
             onClick={saveBento}
             disabled={!isDirty || isSaving}
           >
@@ -158,57 +168,62 @@ function Builder() {
           {isPreviewMode ? (
             <button
               className="builder__preview-btn"
+              type="button"
               onClick={() => setIsPreviewMode(false)}
             >
-              ← Back to Edit
+              <Icon name="edit" size={14} />
+              <span>Back to Edit</span>
             </button>
           ) : (
             <button
               className="builder__preview-btn"
+              type="button"
               onClick={() => setIsPreviewMode(true)}
             >
-              Preview
+              <Icon name="eye" size={15} />
+              <span>Preview</span>
             </button>
           )}
         </div>
       </header>
 
-      {/* both branches read the same state, so nothing is lost
-          when switching modes */}
-      {isPreviewMode ? (
-        <main className="builder__preview-panel builder__preview-panel--full">
-          <Preview
-            profile={profile}
-            widgets={widgets}
-            isPreviewMode={isPreviewMode}
-          />
-        </main>
-      ) : (
-        <div className="builder__workspace">
-          <aside className="builder__editor-panel">
-            <Editor
-              profile={profile}
-              onProfileChange={updateProfile}
-              isEditingProfile={isEditingProfile}
-              onStopEditingProfile={stopEditingProfile}
-              onAddWidget={handleAddWidget}
-              editingWidget={editingWidget}
-              onUpdateWidget={updateWidget}
-              onStopEditing={stopEditingWidget}
-            />
-          </aside>
-
-          <main className="builder__preview-panel">
-            <Preview
-              profile={profile}
-              widgets={widgets}
-              onEditProfile={startEditingProfile}
-              onEditWidget={startEditingWidget}
-              onDeleteWidget={requestWidgetDeletion}
-            />
-          </main>
+      {!isPreviewMode && (
+        <div className="builder__quick-bar" aria-label="Add a widget">
+          <span className="builder__quick-label">
+            <span className="builder__slash" aria-hidden="true">+</span> add-widget:
+          </span>
+          <div className="builder__quick-buttons">
+            {widgetAddActions.map((item) => (
+              <button
+                key={item.type}
+                className="builder__quick-btn"
+                type="button"
+                onClick={() => handleAddWidget(item.type)}
+              >
+                <Icon name={item.type} size={14} />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
+
+      <main className={isPreviewMode ? 'builder__canvas builder__canvas--full' : 'builder__canvas'}>
+        <Preview
+          profile={profile}
+          widgets={widgets}
+          isEditingProfile={isEditingProfile}
+          editingWidgetId={editingWidgetId}
+          onEditProfile={toggleEditingProfile}
+          onStopEditingProfile={stopEditingProfile}
+          onProfileChange={updateProfile}
+          onEditWidget={toggleEditingWidget}
+          onStopEditingWidget={stopEditingWidget}
+          onUpdateWidget={updateWidget}
+          onDeleteWidget={requestWidgetDeletion}
+          isPreviewMode={isPreviewMode}
+        />
+      </main>
 
       <Modal
         isOpen={Boolean(widgetPendingDeletion)}

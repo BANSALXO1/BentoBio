@@ -4,38 +4,39 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 1rem;
-  background: rgba(4, 4, 8, 0.72);
-  backdrop-filter: blur(5px);
+  padding: var(--space-4);
+  background: var(--surface-scrim);
+  animation: fade-in var(--dur-fast) var(--ease-out) both;
 }
 
 .modal {
   width: min(100%, 460px);
-  padding: 1.4rem;
-  border: 1px solid var(--border-hover);
-  border-radius: var(--radius-lg);
-  background: var(--bg-secondary);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.46);
-  animation: modal-enter 0.18s ease-out both;
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-lg);
+  animation: modal-enter var(--dur-base) var(--ease-out) both;
 }
 
 .modal__heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-muted);
 }
 
 .modal__title {
   color: var(--text-primary);
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .modal__description {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   color: var(--text-secondary);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 
@@ -46,31 +47,20 @@
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 1.25rem;
-  line-height: 1;
+  background: transparent;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .modal__close:hover {
   color: var(--text-primary);
-  border-color: var(--border-hover);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-primary);
+  background: var(--palette-orchid-soft);
 }
 
 .modal__close:focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--border-focus);
   outline-offset: 3px;
-}
-
-@keyframes modal-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }

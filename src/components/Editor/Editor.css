@@ -1,128 +1,46 @@
 /* =============================================
-   Editor Component Styles
+   Inline Editor Form Styles — Wireframe Dark
    ============================================= */
 
-.editor__title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.3rem;
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.editor__subtitle {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.8rem;
-}
-
-/* ---------- Section ---------- */
-.editor__section {
-  margin-bottom: 1.4rem;
-}
-
-.editor__section-heading {
+.editor-form-grid {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.6rem;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.editor__section-icon {
-  font-size: 0.95rem;
+.editor-form-grid .form-field {
+  margin-bottom: 0;
 }
 
-/* ---------- Section card ---------- */
-.editor__section-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.1rem;
-  transition: border-color 0.2s ease;
+.editor-form-grid__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
-.editor__section-card:hover {
-  border-color: var(--border-hover);
+.editor-form-grid__row--bio {
+  grid-template-columns: minmax(0, 1fr) 120px;
 }
 
-/* highlight for the active Profile section */
-.editor__section-card--active {
-  border-color: var(--accent-1);
-  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.15);
-}
-
-/* Small "Editing Profile" badge inside the section heading */
-.editor__editing-badge {
-  margin-left: auto;
-  padding: 0.15rem 0.45rem;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--accent-2);
-  border: 1px solid var(--accent-2);
-  border-radius: var(--radius-sm);
-}
-
-/* ---------- Add Widget section ---------- */
-.editor__widget-hint {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.7rem;
-}
-
-.editor__widget-buttons {
+.editor-form-grid__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
 }
 
-.editor__widget-btn {
-  padding: 0.45rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+.editor__links-grid {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
 }
 
-.editor__widget-btn:hover {
-  border-color: var(--accent-1);
-  color: var(--text-primary);
-  background-color: var(--bg-card-hover);
-}
-
-.editor__widget-btn:active {
-  transform: scale(0.96);
-}
-
-/* ---------- Edit Widget section ---------- */
-.editor__edit-type {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.8rem;
-}
-
-/* ---------- Social link rows ---------- */
 .editor__link-row {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.6rem;
-  margin-bottom: 0.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.02);
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-muted);
+  background: var(--surface-canvas);
 }
 
 .editor__link-row-head {
@@ -136,67 +54,75 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-primary);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .editor__link-remove-btn {
   flex-shrink: 0;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.65rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  background: transparent;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .editor__link-remove-btn:hover {
-  color: #ff6b6b;
-  border-color: #ff6b6b;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  background: var(--palette-red-soft);
+}
+
+.editor__link-remove-btn:focus-visible,
+.editor__add-link-btn:focus-visible,
+.editor__stop-editing-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .editor__add-link-btn {
   width: 100%;
+  min-height: var(--btn-min-height);
   padding: 0.45rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
-  background-color: var(--bg-primary);
-  border: 1px dashed var(--border-hover);
-  border-radius: var(--radius-sm);
+  background: var(--surface-canvas);
+  border: 1px dashed var(--border-subtle);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .editor__add-link-btn:hover {
-  border-color: var(--accent-1);
+  border-color: var(--color-primary);
   color: var(--text-primary);
+  background: var(--palette-orchid-subtle);
 }
 
 .editor__stop-editing-btn {
-  display: block;
-  width: 100%;
-  margin-top: 0.9rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  border: none;
-  border-radius: var(--radius-sm);
+  min-height: var(--btn-min-height);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--color-primary);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .editor__stop-editing-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(124, 92, 252, 0.3);
+  background: var(--palette-orchid-soft);
 }
 
-.editor__stop-editing-btn:active {
-  transform: translateY(0) scale(0.98);
+@media (max-width: 620px) {
+  .editor-form-grid__row,
+  .editor-form-grid__row--bio {
+    grid-template-columns: 1fr;
+  }
 }

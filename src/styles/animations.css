@@ -1,0 +1,69 @@
+/* =============================================
+   BentoBio Animation Library — Crisp Motion
+   ============================================= */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stagger-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in var(--dur-base) var(--ease-out) both; }
+.animate-slide-up { animation: slide-up var(--dur-slow) var(--ease-out) both; }
+.animate-scale-in { animation: scale-in var(--dur-base) var(--ease-out) both; }
+
+.stagger-children > * {
+  animation: stagger-fade-up var(--dur-slow) var(--ease-out) both;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: calc(var(--stagger-base) * 0); }
+.stagger-children > *:nth-child(2) { animation-delay: calc(var(--stagger-base) * 1); }
+.stagger-children > *:nth-child(3) { animation-delay: calc(var(--stagger-base) * 2); }
+.stagger-children > *:nth-child(4) { animation-delay: calc(var(--stagger-base) * 3); }
+.stagger-children > *:nth-child(5) { animation-delay: calc(var(--stagger-base) * 4); }
+.stagger-children > *:nth-child(6) { animation-delay: calc(var(--stagger-base) * 5); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

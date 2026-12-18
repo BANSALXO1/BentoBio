@@ -1,20 +1,28 @@
+import Icon from '../Icon/Icon';
+
 // Renders one card. widget.type decides which layout gets returned.
-function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
+function Widget({ widget, onEdit, onDelete, isPreviewMode, isEditing = false }) {
+  const cardClass = [
+    'preview__card',
+    `preview__card--${widget.type}`,
+    `preview__card--${widget.size}`,
+    isEditing && 'preview__card--editing',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  // base card + type look + grid size
-  const cardClass = `preview__card preview__card--${widget.type} preview__card--${widget.size}`;
-
-  // reused in every card below, null in preview mode
   const controls = isPreviewMode ? null : (
     <div className="widget__controls">
       <button
-        className="widget__control-btn"
+        className={isEditing ? 'widget__control-btn widget__control-btn--active' : 'widget__control-btn'}
+        type="button"
         onClick={() => onEdit(widget.id)}
       >
-        Edit
+        {isEditing ? 'Editing' : 'Edit'}
       </button>
       <button
         className="widget__control-btn widget__control-btn--delete"
+        type="button"
         onClick={() => onDelete(widget.id)}
       >
         Delete
@@ -22,7 +30,6 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     </div>
   );
 
-  // About card
   if (widget.type === 'about') {
     return (
       <div className={cardClass}>
@@ -33,7 +40,6 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // Social card — each link is { name, url } and opens in a new tab
   if (widget.type === 'social') {
     return (
       <div className={cardClass}>
@@ -48,7 +54,8 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
               target="_blank"
               rel="noreferrer"
             >
-              {link.name} ↗
+              <span>{link.name}</span>
+              <Icon name="arrowUpRight" size={13} />
             </a>
           ))}
         </div>
@@ -56,7 +63,6 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // Project card
   if (widget.type === 'project') {
     return (
       <div className={cardClass}>
@@ -69,7 +75,6 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // Music card
   if (widget.type === 'music') {
     return (
       <div className={cardClass}>
@@ -87,7 +92,6 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
     );
   }
 
-  // Image card — empty imageUrl falls back to the placeholder
   if (widget.type === 'image') {
     return (
       <div className={cardClass}>
@@ -100,7 +104,9 @@ function Widget({ widget, onEdit, onDelete, isPreviewMode }) {
           />
         ) : (
           <div className="preview__image-placeholder">
-            <span className="preview__image-icon">🖼️</span>
+            <span className="preview__image-icon" aria-hidden="true">
+              <Icon name="image" size={26} />
+            </span>
             <span className="preview__image-label">{widget.title}</span>
           </div>
         )}

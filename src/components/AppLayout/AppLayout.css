@@ -1,8 +1,9 @@
 .app-layout {
+  position: relative;
   min-height: 100vh;
-  background: var(--bg-primary);
+  background: var(--surface-canvas);
 }
 
 .app-layout__content {
-  min-height: calc(100vh - 73px);
+  min-height: calc(100vh - var(--nav-height));
 }

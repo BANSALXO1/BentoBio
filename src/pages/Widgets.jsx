@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PageHeading, SectionHeading } from '../components/Decor/Decor';
 import FormField from '../components/FormControls/FormField';
+import Icon from '../components/Icon/Icon';
 import SelectInput from '../components/FormControls/SelectInput';
 import TextInput from '../components/FormControls/TextInput';
 import useBento from '../hooks/useBento';
@@ -21,14 +23,6 @@ const sortOptions = [
   { id: 'type', label: 'Type A–Z' },
   { id: 'size', label: 'Smallest card first' },
 ];
-
-const widgetIcons = {
-  about: '📝',
-  social: '🔗',
-  project: '🚀',
-  music: '🎵',
-  image: '🖼️',
-};
 
 const sizeRank = { small: 1, medium: 2, wide: 3, tall: 4 };
 
@@ -116,17 +110,15 @@ function Widgets() {
 
   return (
     <section className="widgets-page">
-      <header className="widgets-page__header">
-        <div>
-          <p className="widgets-page__eyebrow">Widget library</p>
-          <h1>Find and manage every card in your Bento.</h1>
-          <p>
-            Search the content you have already added, narrow it by type, and
-            switch the list order without changing the actual Bento layout.
-          </p>
-        </div>
-        <Link to="/builder" className="widgets-page__builder-link">Open Builder →</Link>
-      </header>
+      <div className="widgets-page__top">
+        <PageHeading
+          slug="widgets"
+          description="Search the cards you have added, narrow them by type, and switch list order without altering your Bento grid."
+        />
+        <Link to="/builder" className="widgets-page__builder-link">
+          Open Builder &lt;~&gt;
+        </Link>
+      </div>
 
       <section className="widgets-page__controls" aria-label="Search and filter widgets">
         <div className="widgets-page__search">
@@ -174,34 +166,42 @@ function Widgets() {
         )}
       </section>
 
+      <SectionHeading title="cards" />
+
       <div className="widgets-page__results-bar" aria-live="polite">
         <p>
           Showing <strong>{visibleWidgets.length}</strong> of <strong>{widgets.length}</strong>{' '}
           {widgets.length === 1 ? 'widget' : 'widgets'}
         </p>
-        {hasActiveControls && <span>Filtered view</span>}
+        {hasActiveControls && <span>[filtered]</span>}
       </div>
 
       {visibleWidgets.length ? (
         <div className="widgets-page__list">
           {visibleWidgets.map((widget) => (
             <article className="widget-row" key={widget.id}>
-              <span className="widget-row__icon" aria-hidden="true">{widgetIcons[widget.type]}</span>
-              <div className="widget-row__content">
-                <div className="widget-row__heading">
-                  <p className="widget-row__type">{widget.type}</p>
-                  <span className="widget-row__size">{widget.size}</span>
-                </div>
+              <div className="widget-row__head">
+                <span className="widget-row__type">
+                  <Icon name={widget.type} size={15} />
+                  <span>{widget.type}</span>
+                </span>
+                <span className="widget-row__size">size:{widget.size}</span>
+              </div>
+              <div className="widget-row__body">
                 <h2>{widget.title}</h2>
                 <p>{getWidgetSummary(widget)}</p>
+                <Link to="/builder" className="widget-row__action">
+                  Edit in Builder &lt;~&gt;
+                </Link>
               </div>
-              <Link to="/builder" className="widget-row__action">Edit in Builder →</Link>
             </article>
           ))}
         </div>
       ) : (
         <section className="widgets-page__empty" aria-labelledby="empty-widgets-heading">
-          <span aria-hidden="true">⌕</span>
+          <span className="widgets-page__empty-icon" aria-hidden="true">
+            <Icon name="search" size={28} />
+          </span>
           <h2 id="empty-widgets-heading">No widgets match those controls.</h2>
           <p>Try a different term, type, or sort order.</p>
           <button className="widgets-page__clear widgets-page__clear--empty" type="button" onClick={clearControls}>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Icon from '../Icon/Icon';
 import './DropdownMenu.css';
 
 function DropdownMenu({ items, triggerContent, triggerLabel }) {
@@ -100,7 +101,9 @@ function DropdownMenu({ items, triggerContent, triggerLabel }) {
         onKeyDown={handleTriggerKeyDown}
       >
         {triggerContent}
-        <span className="dropdown-menu__chevron" aria-hidden="true">⌄</span>
+        <span className="dropdown-menu__chevron" aria-hidden="true">
+          <Icon name="chevron" size={14} />
+        </span>
       </button>
 
       {isOpen && (

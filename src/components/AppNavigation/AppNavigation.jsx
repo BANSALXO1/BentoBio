@@ -1,30 +1,33 @@
 import { Link, NavLink } from 'react-router-dom';
 import DropdownMenu from '../DropdownMenu/DropdownMenu';
+import Icon from '../Icon/Icon';
 import useBento from '../../hooks/useBento';
 import './AppNavigation.css';
 
 const navigationItems = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/builder', label: 'Builder' },
-  { to: '/widgets', label: 'Widgets' },
-  { to: '/templates', label: 'Templates' },
-  { to: '/settings', label: 'Settings' },
+  { to: '/dashboard', label: 'dashboard' },
+  { to: '/builder', label: 'builder' },
+  { to: '/widgets', label: 'widgets' },
+  { to: '/templates', label: 'templates' },
+  { to: '/settings', label: 'settings' },
 ];
 
 function AppNavigation() {
   const { profile } = useBento();
   const accountItems = [
-    { to: '/dashboard', label: 'Workspace dashboard' },
-    { to: '/builder', label: 'Edit profile' },
-    { to: '/widgets', label: 'Manage widgets' },
-    { to: '/settings', label: 'Preferences' },
+    { to: '/dashboard', label: '#dashboard' },
+    { to: '/builder', label: '#edit-profile' },
+    { to: '/widgets', label: '#manage-widgets' },
+    { to: '/settings', label: '#preferences' },
   ];
 
   return (
     <header className="app-navigation">
       <div className="app-navigation__inner">
         <Link to="/" className="app-navigation__brand" aria-label="BentoBio home">
-          <span className="app-navigation__brand-icon" aria-hidden="true">⬡</span>
+          <span className="app-navigation__brand-icon" aria-hidden="true">
+            <Icon name="logo" size={16} />
+          </span>
           <span className="app-navigation__brand-name">BentoBio</span>
         </Link>
 
@@ -40,6 +43,7 @@ function AppNavigation() {
                     : 'app-navigation__link'
                 }
               >
+                <span className="app-navigation__hash" aria-hidden="true">#</span>
                 {item.label}
               </NavLink>
             ))}

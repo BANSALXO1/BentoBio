@@ -1,13 +1,12 @@
 /* =============================================
-   Builder Page Styles
+   Builder Page Styles — Single-Canvas Inline Editor
    ============================================= */
 
-/* ---------- Page layout ---------- */
 .builder {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 73px);
-  background-color: var(--bg-primary);
+  min-height: calc(100vh - var(--nav-height));
+  background: var(--surface-canvas);
 }
 
 /* ---------- Workspace toolbar ---------- */
@@ -16,24 +15,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--border-subtle);
-  background-color: var(--bg-secondary);
-}
-
-.builder__eyebrow {
-  color: var(--accent-2);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: min(100%, 1060px);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-muted);
 }
 
 .builder__title {
   color: var(--text-primary);
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.builder__slash {
+  color: var(--color-primary);
+}
+
+.builder__eyebrow {
+  margin-top: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
 }
 
 .builder__topbar-actions {
@@ -41,183 +42,227 @@
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .builder__save-status,
 .builder__save-error {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
 }
 
 .builder__save-status--success {
-  color: var(--accent-2);
+  border-color: var(--color-success);
+  background: var(--palette-green-soft);
+  color: var(--color-success);
 }
 
 .builder__save-error {
-  max-width: 240px;
-  color: #ff8b8b;
+  max-width: 260px;
+  border-color: var(--color-danger);
+  background: var(--palette-red-soft);
+  color: var(--color-danger);
   line-height: 1.35;
 }
 
 .builder__save-btn {
-  padding: 0.38rem 0.85rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  min-height: var(--btn-min-height);
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-primary);
+  color: var(--text-primary);
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
 .builder__save-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(124, 92, 252, 0.3);
+  background: var(--palette-orchid-soft);
 }
 
 .builder__save-btn:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.45;
+  border-color: var(--border-muted);
 }
 
 .builder__save-btn:focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--border-focus);
   outline-offset: 3px;
 }
 
-.builder__modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-
-.builder__modal-cancel,
-.builder__modal-delete {
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--border-hover);
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.builder__modal-cancel {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.builder__modal-delete {
-  color: #fff;
-  border-color: #d95050;
-  background: #c84444;
-}
-
-.builder__modal-cancel:hover {
-  border-color: var(--accent-1);
-}
-
-.builder__modal-delete:hover {
-  background: #db5151;
-}
-
-.builder__modal-cancel:focus-visible,
-.builder__modal-delete:focus-visible {
-  outline: 2px solid var(--accent-2);
-  outline-offset: 3px;
-}
-
-/* ---------- Preview / Back to Edit button ---------- */
 .builder__preview-btn {
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--btn-min-height);
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 0.35rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-card);
-  transition: color 0.2s ease, border-color 0.2s ease,
-    background-color 0.2s ease;
+  background: transparent;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .builder__preview-btn:hover {
   color: var(--text-primary);
-  border-color: var(--accent-1);
-  background-color: var(--bg-card-hover);
+  border-color: var(--color-primary);
+  background: var(--palette-orchid-soft);
 }
 
-.builder__preview-btn:active {
-  transform: scale(0.97);
+.builder__preview-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
 }
 
-/* ---------- Workspace (Editor + Preview) ---------- */
-.builder__workspace {
+/* ---------- Quick Add Widget Bar ---------- */
+.builder__quick-bar {
   display: flex;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  width: min(100%, 820px);
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
 }
 
-.builder__editor-panel {
-  width: 340px;
-  min-width: 280px;
-  border-right: 1px solid var(--border-subtle);
-  background-color: var(--bg-secondary);
-  overflow-y: auto;
-  padding: 1.5rem;
+.builder__quick-label {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
-.builder__preview-panel {
+.builder__quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.builder__quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-muted);
+  background: var(--surface-canvas);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.builder__quick-btn svg {
+  color: var(--color-primary);
+}
+
+.builder__quick-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--color-primary);
+  background: var(--palette-orchid-soft);
+}
+
+.builder__quick-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Centered Bento Canvas ---------- */
+.builder__canvas {
   flex: 1;
-  overflow-y: auto;
-  padding: 2rem;
+  width: min(100%, 1060px);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
   display: flex;
   align-items: flex-start;
   justify-content: center;
 }
 
-/* ---------- Full preview mode ----------
-   Editor isn't rendered, so the grid gets the whole width. */
-.builder__preview-panel--full {
-  padding: 3rem 2rem;
+.builder__canvas--full {
+  padding-top: 2.5rem;
 }
 
-.builder__preview-panel--full .preview {
-  max-width: 680px;
+/* ---------- Delete Modal Actions ---------- */
+.builder__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
 }
 
-/* ---------- Responsive: stack on smaller screens ---------- */
-@media (max-width: 768px) {
+.builder__modal-cancel,
+.builder__modal-delete {
+  min-height: var(--btn-min-height);
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.builder__modal-cancel {
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.builder__modal-delete {
+  color: var(--text-primary);
+  border-color: var(--color-danger);
+  background: var(--palette-red-soft);
+}
+
+.builder__modal-cancel:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.builder__modal-delete:hover {
+  background: var(--color-danger);
+  color: var(--surface-elevated);
+}
+
+.builder__modal-cancel:focus-visible,
+.builder__modal-delete:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
   .builder {
     min-height: calc(100vh - 116px);
   }
 
   .builder__toolbar {
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .builder__topbar-actions {
     justify-content: flex-start;
   }
 
-  .builder__workspace {
-    flex-direction: column;
+  .builder__quick-bar {
+    width: calc(100% - 2rem);
+    margin: 1.25rem 1rem 0;
   }
 
-  .builder__editor-panel {
-    width: 100%;
-    min-width: unset;
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-    max-height: 40vh;
-  }
-
-  .builder__preview-panel {
-    padding: 1.5rem;
-  }
-
-  .builder__preview-panel--full {
-    padding: 1.5rem;
+  .builder__canvas {
+    padding: 1.25rem 1rem 3rem;
   }
 }

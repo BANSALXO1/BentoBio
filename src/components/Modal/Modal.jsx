@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Icon from '../Icon/Icon';
 import './Modal.css';
 
 const modalTitleId = 'bentobio-modal-title';
@@ -96,7 +97,7 @@ function Modal({ isOpen, onClose, title, description, children }) {
             {description && <p className="modal__description" id={modalDescriptionId}>{description}</p>}
           </div>
           <button className="modal__close" type="button" onClick={onClose} aria-label="Close dialog">
-            ×
+            <Icon name="close" size={16} />
           </button>
         </div>
         {children}

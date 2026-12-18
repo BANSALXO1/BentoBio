@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PageHeading, SectionHeading } from '../components/Decor/Decor';
 import useBento from '../hooks/useBento';
 import './Dashboard.css';
 
@@ -17,44 +18,58 @@ function Dashboard() {
 
   return (
     <section className="dashboard">
+      <PageHeading
+        slug="dashboard"
+        description={`Welcome back, ${profile.name || 'creator'}. Manage your personal bento space from one focused workspace.`}
+      />
+
       <div className="dashboard__hero">
-        <p className="dashboard__eyebrow">Welcome back, {profile.name || 'creator'}</p>
-        <h1 className="dashboard__title">A clear home for every part of your personal space.</h1>
-        <p className="dashboard__description">
-          You currently have {widgets.length} widgets in your Bento. Start in
-          the builder, explore page structures, and keep your portfolio workflow
-          in one focused place.
-        </p>
-        <div className="dashboard__actions">
-          <Link to="/builder" className="dashboard__primary-action">
-            Open Builder <span aria-hidden="true">→</span>
-          </Link>
-          <Link to="/widgets" className="dashboard__secondary-action">
-            Manage Widgets
-          </Link>
+        <div className="dashboard__hero-head">
+          <span className="dashboard__status-square" aria-hidden="true" />
+          <span>
+            Active profile: <strong>{profile.name || 'Creator'}</strong> ({profile.role || 'Portfolio'})
+          </span>
+        </div>
+
+        <div className="dashboard__hero-body">
+          <h2 className="dashboard__title">
+            A clear home for every part of your <span className="dashboard__accent">personal space</span>.
+          </h2>
+          <p className="dashboard__description">
+            You currently have {widgets.length} widgets in your Bento. Start in the builder,
+            inspect card structures, and keep your portfolio workflow organized.
+          </p>
+          <div className="dashboard__actions">
+            <Link to="/builder" className="dashboard__primary-action">
+              Open Builder &lt;~&gt;
+            </Link>
+            <Link to="/widgets" className="dashboard__secondary-action">
+              Manage Widgets -&gt;
+            </Link>
+          </div>
         </div>
       </div>
 
       <div className="dashboard__stats" aria-label="Workspace overview">
         <article className="dashboard__stat-card">
+          <span className="dashboard__stat-label">Widgets</span>
           <span className="dashboard__stat-value">{widgets.length}</span>
-          <span className="dashboard__stat-label">widgets in your page</span>
+          <p className="dashboard__stat-hint">cards in your bento page</p>
         </article>
         <article className="dashboard__stat-card">
+          <span className="dashboard__stat-label">Social Links</span>
           <span className="dashboard__stat-value">{socialLinkCount}</span>
-          <span className="dashboard__stat-label">social links added</span>
+          <p className="dashboard__stat-hint">connected links added</p>
         </article>
         <article className="dashboard__stat-card">
+          <span className="dashboard__stat-label">Product Phase</span>
           <span className="dashboard__stat-value">02</span>
-          <span className="dashboard__stat-label">current product phase</span>
+          <p className="dashboard__stat-hint">workspace &amp; persistence active</p>
         </article>
       </div>
 
       <section className="dashboard__roadmap" aria-labelledby="phase-two-heading">
-        <div className="dashboard__roadmap-heading">
-          <p className="dashboard__eyebrow">Phase 2</p>
-          <h2 id="phase-two-heading">What this foundation unlocks</h2>
-        </div>
+        <SectionHeading id="phase-two-heading" title="foundation" />
         <ol className="dashboard__progress-list">
           {progressItems.map((item, index) => (
             <li className="dashboard__progress-item" key={item}>

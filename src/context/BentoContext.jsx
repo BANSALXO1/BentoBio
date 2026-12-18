@@ -169,6 +169,8 @@ export function BentoProvider({ children }) {
       setWidgets((currentWidgets) => [...currentWidgets, newWidget]);
       markWorkspaceChanged();
     }
+
+    return newWidget;
   }, [markWorkspaceChanged]);
 
   const updateWidget = useCallback((id, field, value) => {

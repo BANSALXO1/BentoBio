@@ -5,6 +5,7 @@ import TextArea from '../FormControls/TextArea';
 import TextInput from '../FormControls/TextInput';
 import useFormValidation from '../../hooks/useFormValidation';
 import { validateWidget } from '../../utils/validation';
+import './Editor.css';
 
 function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
   const { errors, validateAll, validateField, resetValidation } = useFormValidation(validateWidget);
@@ -64,42 +65,49 @@ function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
     }
   }
 
+  const sizeField = (
+    <FormField id="widget-size" label="Size" error={errors.size} required>
+      <SelectInput
+        id="widget-size"
+        value={widget.size}
+        error={errors.size}
+        onChange={(event) => handleChange('size', event.target.value)}
+        onBlur={() => validateField('size', widget)}
+      >
+        <option value="small">Small (1x1)</option>
+        <option value="medium">Medium (2x1)</option>
+        <option value="wide">Wide (2x2)</option>
+        <option value="tall">Tall (1x2)</option>
+      </SelectInput>
+    </FormField>
+  );
+
+  const titleField = (
+    <FormField id="widget-title" label="Title" error={errors.title} required>
+      <TextInput
+        id="widget-title"
+        type="text"
+        maxLength={60}
+        value={widget.title}
+        error={errors.title}
+        onChange={(event) => handleChange('title', event.target.value)}
+        onBlur={() => validateField('title', widget)}
+      />
+    </FormField>
+  );
+
   return (
-    <form className="editor__section-card" onSubmit={handleSubmit} noValidate>
-      <p className="editor__edit-type">Type: <strong>{widget.type}</strong></p>
-
-      <FormField id="widget-size" label="Size" error={errors.size} required>
-        <SelectInput
-          id="widget-size"
-          value={widget.size}
-          error={errors.size}
-          onChange={(event) => handleChange('size', event.target.value)}
-          onBlur={() => validateField('size', widget)}
-        >
-          <option value="small">Small</option>
-          <option value="medium">Medium</option>
-          <option value="wide">Wide</option>
-          <option value="tall">Tall</option>
-        </SelectInput>
-      </FormField>
-
+    <form className="editor-form-grid" onSubmit={handleSubmit} noValidate>
       {widget.type === 'about' && (
         <>
-          <FormField id="widget-title" label="Title" error={errors.title} required>
-            <TextInput
-              id="widget-title"
-              type="text"
-              maxLength={60}
-              value={widget.title}
-              error={errors.title}
-              onChange={(event) => handleChange('title', event.target.value)}
-              onBlur={() => validateField('title', widget)}
-            />
-          </FormField>
+          <div className="editor-form-grid__row">
+            {sizeField}
+            {titleField}
+          </div>
           <FormField id="widget-text" label="Text" error={errors.text} required>
             <TextArea
               id="widget-text"
-              rows={3}
+              rows={2}
               maxLength={300}
               value={widget.text}
               error={errors.text}
@@ -112,63 +120,60 @@ function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
 
       {widget.type === 'social' && (
         <>
-          <FormField id="widget-title" label="Title" error={errors.title} required>
-            <TextInput
-              id="widget-title"
-              type="text"
-              maxLength={60}
-              value={widget.title}
-              error={errors.title}
-              onChange={(event) => handleChange('title', event.target.value)}
-              onBlur={() => validateField('title', widget)}
-            />
-          </FormField>
+          <div className="editor-form-grid__row">
+            {sizeField}
+            {titleField}
+          </div>
 
           <FormField id="social-links" label="Social links" error={errors.links} required>
-            {widget.links.map((link, index) => {
-              const nameError = errors[`links.${index}.name`];
-              const urlError = errors[`links.${index}.url`];
+            <div className="editor__links-grid">
+              {widget.links.map((link, index) => {
+                const nameError = errors[`links.${index}.name`];
+                const urlError = errors[`links.${index}.url`];
 
-              return (
-                <div className="editor__link-row" key={`${link.name}-${index}`}>
-                  <div className="editor__link-row-head">
-                    <span className="editor__link-row-name">Link {index + 1}</span>
-                    <button
-                      className="editor__link-remove-btn"
-                      type="button"
-                      onClick={() => removeSocialLink(index)}
-                    >
-                      Remove
-                    </button>
+                return (
+                  <div className="editor__link-row" key={`${link.name}-${index}`}>
+                    <div className="editor__link-row-head">
+                      <span className="editor__link-row-name">Link {index + 1}</span>
+                      <button
+                        className="editor__link-remove-btn"
+                        type="button"
+                        onClick={() => removeSocialLink(index)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <div className="editor-form-grid__row">
+                      <FormField id={`social-link-name-${index}`} error={nameError}>
+                        <TextInput
+                          id={`social-link-name-${index}`}
+                          type="text"
+                          placeholder="Name"
+                          aria-label={`Social link ${index + 1} name`}
+                          maxLength={50}
+                          value={link.name}
+                          error={nameError}
+                          onChange={(event) => updateSocialLink(index, 'name', event.target.value)}
+                          onBlur={() => validateField(`links.${index}.name`, widget)}
+                        />
+                      </FormField>
+                      <FormField id={`social-link-url-${index}`} error={urlError}>
+                        <TextInput
+                          id={`social-link-url-${index}`}
+                          type="url"
+                          placeholder="https://example.com"
+                          aria-label={`Social link ${index + 1} URL`}
+                          value={link.url}
+                          error={urlError}
+                          onChange={(event) => updateSocialLink(index, 'url', event.target.value)}
+                          onBlur={() => validateField(`links.${index}.url`, widget)}
+                        />
+                      </FormField>
+                    </div>
                   </div>
-                  <FormField id={`social-link-name-${index}`} error={nameError}>
-                    <TextInput
-                      id={`social-link-name-${index}`}
-                      type="text"
-                      placeholder="Name"
-                      aria-label={`Social link ${index + 1} name`}
-                      maxLength={50}
-                      value={link.name}
-                      error={nameError}
-                      onChange={(event) => updateSocialLink(index, 'name', event.target.value)}
-                      onBlur={() => validateField(`links.${index}.name`, widget)}
-                    />
-                  </FormField>
-                  <FormField id={`social-link-url-${index}`} error={urlError}>
-                    <TextInput
-                      id={`social-link-url-${index}`}
-                      type="url"
-                      placeholder="https://example.com"
-                      aria-label={`Social link ${index + 1} URL`}
-                      value={link.url}
-                      error={urlError}
-                      onChange={(event) => updateSocialLink(index, 'url', event.target.value)}
-                      onBlur={() => validateField(`links.${index}.url`, widget)}
-                    />
-                  </FormField>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
 
             <button className="editor__add-link-btn" type="button" onClick={addSocialLink}>
               + Add Social Link
@@ -179,32 +184,38 @@ function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
 
       {widget.type === 'project' && (
         <>
-          <FormField id="widget-tag" label="Tag" error={errors.tag} required>
-            <TextInput
-              id="widget-tag"
-              type="text"
-              maxLength={30}
-              value={widget.tag}
-              error={errors.tag}
-              onChange={(event) => handleChange('tag', event.target.value)}
-              onBlur={() => validateField('tag', widget)}
-            />
-          </FormField>
-          <FormField id="widget-title" label="Title" error={errors.title} required>
-            <TextInput
-              id="widget-title"
-              type="text"
-              maxLength={60}
-              value={widget.title}
-              error={errors.title}
-              onChange={(event) => handleChange('title', event.target.value)}
-              onBlur={() => validateField('title', widget)}
-            />
-          </FormField>
+          <div className="editor-form-grid__row">
+            {sizeField}
+            <FormField id="widget-tag" label="Tag" error={errors.tag} required>
+              <TextInput
+                id="widget-tag"
+                type="text"
+                maxLength={30}
+                value={widget.tag}
+                error={errors.tag}
+                onChange={(event) => handleChange('tag', event.target.value)}
+                onBlur={() => validateField('tag', widget)}
+              />
+            </FormField>
+          </div>
+          <div className="editor-form-grid__row">
+            {titleField}
+            <FormField id="widget-link-text" label="Link text" error={errors.linkText} required>
+              <TextInput
+                id="widget-link-text"
+                type="text"
+                maxLength={60}
+                value={widget.linkText}
+                error={errors.linkText}
+                onChange={(event) => handleChange('linkText', event.target.value)}
+                onBlur={() => validateField('linkText', widget)}
+              />
+            </FormField>
+          </div>
           <FormField id="widget-description" label="Description" error={errors.description} required>
             <TextArea
               id="widget-description"
-              rows={3}
+              rows={2}
               maxLength={300}
               value={widget.description}
               error={errors.description}
@@ -212,71 +223,48 @@ function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
               onBlur={() => validateField('description', widget)}
             />
           </FormField>
-          <FormField id="widget-link-text" label="Link text" error={errors.linkText} required>
-            <TextInput
-              id="widget-link-text"
-              type="text"
-              maxLength={60}
-              value={widget.linkText}
-              error={errors.linkText}
-              onChange={(event) => handleChange('linkText', event.target.value)}
-              onBlur={() => validateField('linkText', widget)}
-            />
-          </FormField>
         </>
       )}
 
       {widget.type === 'music' && (
         <>
-          <FormField id="widget-title" label="Title" error={errors.title} required>
-            <TextInput
-              id="widget-title"
-              type="text"
-              maxLength={60}
-              value={widget.title}
-              error={errors.title}
-              onChange={(event) => handleChange('title', event.target.value)}
-              onBlur={() => validateField('title', widget)}
-            />
-          </FormField>
-          <FormField id="widget-song" label="Song" error={errors.song} required>
-            <TextInput
-              id="widget-song"
-              type="text"
-              maxLength={100}
-              value={widget.song}
-              error={errors.song}
-              onChange={(event) => handleChange('song', event.target.value)}
-              onBlur={() => validateField('song', widget)}
-            />
-          </FormField>
-          <FormField id="widget-artist" label="Artist" error={errors.artist} required>
-            <TextInput
-              id="widget-artist"
-              type="text"
-              maxLength={100}
-              value={widget.artist}
-              error={errors.artist}
-              onChange={(event) => handleChange('artist', event.target.value)}
-              onBlur={() => validateField('artist', widget)}
-            />
-          </FormField>
+          <div className="editor-form-grid__row">
+            {sizeField}
+            {titleField}
+          </div>
+          <div className="editor-form-grid__row">
+            <FormField id="widget-song" label="Song" error={errors.song} required>
+              <TextInput
+                id="widget-song"
+                type="text"
+                maxLength={100}
+                value={widget.song}
+                error={errors.song}
+                onChange={(event) => handleChange('song', event.target.value)}
+                onBlur={() => validateField('song', widget)}
+              />
+            </FormField>
+            <FormField id="widget-artist" label="Artist" error={errors.artist} required>
+              <TextInput
+                id="widget-artist"
+                type="text"
+                maxLength={100}
+                value={widget.artist}
+                error={errors.artist}
+                onChange={(event) => handleChange('artist', event.target.value)}
+                onBlur={() => validateField('artist', widget)}
+              />
+            </FormField>
+          </div>
         </>
       )}
 
       {widget.type === 'image' && (
         <>
-          <FormField id="widget-title" label="Title" error={errors.title} required>
-            <TextInput
-              id="widget-title"
-              type="text"
-              maxLength={60}
-              value={widget.title}
-              error={errors.title}
-              onChange={(event) => handleChange('title', event.target.value)}
-              onBlur={() => validateField('title', widget)}
-            />
-          </FormField>
+          <div className="editor-form-grid__row">
+            {sizeField}
+            {titleField}
+          </div>
           <FormField
             id="widget-image-url"
             label="Image URL"
@@ -296,9 +284,11 @@ function WidgetForm({ widget, onUpdateWidget, onStopEditing }) {
         </>
       )}
 
-      <button className="editor__stop-editing-btn" type="submit">
-        Save Widget
-      </button>
+      <div className="editor-form-grid__actions">
+        <button className="editor__stop-editing-btn" type="submit">
+          Done Editing
+        </button>
+      </div>
     </form>
   );
 }

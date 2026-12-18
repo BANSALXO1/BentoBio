@@ -1,0 +1,79 @@
+/* =============================================
+   BentoBio Design System — Editorial Wireframe Dark
+   Palette: #282C33 Slate · #C778DD Orchid · #ABB2BF Gray · #FFFFFF Ink
+   Typography: Fira Code Monospace · Sharp 0px Geometry
+   ============================================= */
+
+:root {
+  /* ==========================================
+     LAYER 1: PRIMITIVE TOKENS
+     ========================================== */
+  --palette-slate-900: #21252B;
+  --palette-slate-800: #282C33;
+  --palette-slate-750: #2C313A;
+
+  --palette-orchid-500: #C778DD;
+  --palette-orchid-soft: rgba(199, 120, 221, 0.2);
+  --palette-orchid-subtle: rgba(199, 120, 221, 0.1);
+
+  --palette-gray-300: #ABB2BF;
+  --palette-gray-400: #8B93A2;
+  --palette-gray-line: rgba(171, 178, 191, 0.55);
+
+  --palette-white: #FFFFFF;
+  --palette-red-400: #E06C75;
+  --palette-red-soft: rgba(224, 108, 117, 0.18);
+  --palette-green-400: #98C379;
+  --palette-green-soft: rgba(152, 195, 121, 0.16);
+
+  /* Typography */
+  --font-heading: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Rhythm (4px / 8px base) */
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Motion Durations & Easings */
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --stagger-base: 45ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ==========================================
+     LAYER 2: SEMANTIC TOKENS
+     ========================================== */
+  --surface-canvas: var(--palette-slate-800);
+  --surface-elevated: var(--palette-slate-900);
+  --surface-input: var(--palette-slate-900);
+  --surface-scrim: rgba(20, 23, 28, 0.82);
+
+  --color-primary: var(--palette-orchid-500);
+  --color-success: var(--palette-green-400);
+  --color-danger: var(--palette-red-400);
+  --color-danger-bg: var(--palette-red-400);
+  --color-danger-bg-hover: #eb7c85;
+
+  --text-primary: var(--palette-white);
+  --text-secondary: var(--palette-gray-300);
+  --text-muted: var(--palette-gray-400);
+
+  --border-subtle: var(--palette-gray-300);
+  --border-muted: var(--palette-gray-line);
+  --border-hover: var(--palette-white);
+  --border-focus: var(--palette-orchid-500);
+  --ring-focus: 0 0 0 2px rgba(199, 120, 221, 0.32);
+  --ring-danger: 0 0 0 2px rgba(224, 108, 117, 0.28);
+
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.42);
+
+  /* ==========================================
+     LAYER 3: COMPONENT TOKENS
+     ========================================== */
+  --nav-bg: var(--surface-canvas);
+  --nav-height: 64px;
+  --btn-min-height: 38px;
+}

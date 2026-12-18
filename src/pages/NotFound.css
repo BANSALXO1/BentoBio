@@ -1,5 +1,5 @@
 /* =============================================
-   NotFound (404) Page Styles
+   NotFound (404) Page Styles — Wireframe Dark
    ============================================= */
 
 .not-found {
@@ -7,53 +7,70 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-primary);
+  background-color: var(--surface-canvas);
   padding: 2rem;
 }
 
 .not-found__content {
-  text-align: center;
+  width: min(100%, 460px);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+  animation: scale-in var(--dur-slow) var(--ease-out) both;
+}
+
+.not-found__head {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.not-found__body {
+  padding: 2rem 1.5rem;
 }
 
 .not-found__code {
-  font-size: clamp(4rem, 12vw, 8rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.2rem, 10vw, 5rem);
+  font-weight: 700;
   line-height: 1;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin-bottom: 0.6rem;
+  color: var(--color-primary);
 }
 
 .not-found__message {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .not-found__hint {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
-  margin-bottom: 2rem;
+  margin-bottom: 1.65rem;
+  line-height: 1.55;
 }
 
 .not-found__link {
-  display: inline-block;
-  padding: 0.7rem 1.6rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-min-height);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--color-primary);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
   text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 20px rgba(124, 92, 252, 0.25);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .not-found__link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(124, 92, 252, 0.4);
+  background: var(--palette-orchid-soft);
+}
+
+.not-found__link:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
 }
